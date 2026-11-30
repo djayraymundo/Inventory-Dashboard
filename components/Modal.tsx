@@ -43,7 +43,9 @@ export default function Modal({ open, onClose, title, description, size = "lg", 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    const handleClose = () => openRef.current && onCloseRef.current();
+    // The close event fires async: skip it if the dialog was reopened meanwhile
+    // (dev StrictMode closes and reopens a modal that mounts already open).
+    const handleClose = () => openRef.current && !dialog.open && onCloseRef.current();
     dialog.addEventListener("close", handleClose);
     return () => dialog.removeEventListener("close", handleClose);
   }, []);
