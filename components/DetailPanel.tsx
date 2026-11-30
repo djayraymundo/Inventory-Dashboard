@@ -38,13 +38,26 @@ const actionButtonClass =
 
 const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
 
+const SLIDE_MS = 300;
+
 export default function DetailPanel({
-  item,
+  item: selected,
   onClose,
   onUpdateQuantity,
   onUpdateUnitCost,
   onAddNote,
 }: DetailPanelProps) {
+  // Keep the last item rendered while the panel slides out after closing.
+  const [lastItem, setLastItem] = useState(selected);
+  if (selected && selected !== lastItem) setLastItem(selected);
+  const item = selected ?? lastItem;
+  const isOpen = !!selected;
+  useEffect(() => {
+    if (isOpen) return;
+    const t = setTimeout(() => setLastItem(null), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [isOpen]);
+
   const [editingQty, setEditingQty] = useState(false);
   const [qtyInput, setQtyInput] = useState("");
   const [editingCost, setEditingCost] = useState(false);
@@ -67,7 +80,6 @@ export default function DetailPanel({
   }, [item?.id]);
 
   // Non-modal panel: Esc closes it, unless Esc is meant for an open menu or dialog on top.
-  const isOpen = !!item;
   useEffect(() => {
     if (!isOpen) return;
     function handleKey(e: KeyboardEvent) {
@@ -94,10 +106,19 @@ export default function DetailPanel({
 
   return (
     <>
-      <div aria-hidden="true" className="fixed inset-0 z-20 bg-slate-950/30 lg:hidden" onClick={onClose} />
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 z-20 bg-slate-950/30 transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none lg:hidden ${
+          isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        onClick={onClose}
+      />
       <aside
         aria-label="Item details"
-        className="fixed inset-y-0 right-0 z-30 flex w-full flex-col border-l border-line bg-surface shadow-2xl sm:max-w-md"
+        aria-hidden={!isOpen}
+        className={`fixed inset-y-0 right-0 z-30 flex w-full flex-col border-l border-line bg-surface shadow-2xl transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] starting:translate-x-full starting:opacity-0 motion-reduce:transition-none sm:max-w-md ${
+          isOpen ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-full opacity-0"
+        }`}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="text-base font-semibold text-ink">Item Details</h2>
