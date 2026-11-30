@@ -74,7 +74,9 @@ export async function fetchInventory(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from("inventory_items")
     .select(ITEM_SELECT)
-    .order("item_number");
+    // Newest first; seeded rows share created_at, so item_number breaks the tie.
+    .order("created_at", { ascending: false })
+    .order("item_number", { ascending: false });
   if (error) throw error;
   return (data as ItemRow[]).map(toInventoryItem);
 }
