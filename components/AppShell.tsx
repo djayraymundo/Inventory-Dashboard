@@ -15,6 +15,7 @@ const AppShellContext = createContext<AppShellContextValue | null>(null);
 // Sidebar is always visible on lg+; below that it is a slide-in drawer opened from the TopBar.
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const [navOpen, setNavOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const navTriggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
@@ -35,10 +36,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <AppShellContext.Provider value={{ openNav: () => setNavOpen(true), navTriggerRef, navOpen }}>
       <div className="flex min-h-screen">
-        <Sidebar open={navOpen} onClose={closeNav} />
+        <Sidebar
+          open={navOpen}
+          onClose={closeNav}
+          collapsed={collapsed}
+          onToggleCollapse={() => setCollapsed((c) => !c)}
+        />
         {/* Page behind the open drawer is inert, like a modal dialog. React 18 needs inert as a string. */}
         <div
-          className="flex min-h-screen min-w-0 flex-1 flex-col lg:ml-64"
+          className={`flex min-h-screen min-w-0 flex-1 flex-col transition-[margin] duration-200 motion-reduce:transition-none ${
+            collapsed ? "lg:ml-16" : "lg:ml-64"
+          }`}
           {...((navOpen ? { inert: "" } : {}) as object)}
         >
           {children}
