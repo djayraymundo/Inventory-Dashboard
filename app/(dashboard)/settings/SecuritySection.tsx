@@ -22,7 +22,7 @@ export default function SecuritySection() {
         </div>
         <div className="flex-1">
           <p className="text-sm font-medium text-ink">Change Password</p>
-          <p className="text-xs text-ink-muted">Palitan ang password na ginagamit mo sa pag-login.</p>
+          <p className="text-xs text-ink-muted">Change the password you use to sign in.</p>
         </div>
         <ChevronRight className="h-4 w-4 text-ink-subtle" />
       </button>

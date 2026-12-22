@@ -182,7 +182,7 @@ export default function AddItemModal({
               className={fieldClass}
             />
           </Field>
-          <Field label="Unit Cost (₱)" required>
+          <Field label="Unit Cost ($)" required>
             <input
               type="number"
               min={0}
@@ -196,7 +196,7 @@ export default function AddItemModal({
             <input
               value={form.supplier}
               onChange={(e) => update("supplier", e.target.value)}
-              placeholder="e.g. TechSource Manila"
+              placeholder="e.g. TechSource Supply"
               className={fieldClass}
             />
           </Field>

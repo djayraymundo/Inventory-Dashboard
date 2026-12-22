@@ -50,7 +50,7 @@ export default function AddUserModal({ open, onClose }: { open: boolean; onClose
               className={modalField}
             />
           </Field>
-          <Field label="Temporary Password" hint="Ibigay ito nang personal sa staff. Makikita mo ito habang tina-type.">
+          <Field label="Temporary Password" hint="Share this with the staff member in person. It stays visible as you type.">
             <input
               name="password"
               type="text"
@@ -63,8 +63,8 @@ export default function AddUserModal({ open, onClose }: { open: boolean; onClose
           </Field>
           <Field label="Role">
             <select name="role" defaultValue="Staff" className={modalField}>
-              <option value="Staff">Staff: inventory lang</option>
-              <option value="Administrator">Administrator: pati pag-manage ng users</option>
+              <option value="Staff">Staff: inventory only</option>
+              <option value="Administrator">Administrator: inventory and user management</option>
             </select>
           </Field>
 

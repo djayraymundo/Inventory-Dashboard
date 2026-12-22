@@ -32,7 +32,7 @@ export default function InventoryPage() {
       setSelectedItemId(item.id);
     } catch (error) {
       console.error("Failed to add item", error);
-      alert("Hindi na-save ang bagong item. Subukan ulit.");
+      alert("Couldn't save the new item. Please try again.");
     }
   }
 
@@ -42,7 +42,7 @@ export default function InventoryPage() {
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
         <PageHeader
           title="Inventory"
-          description={`Kumpletong listahan ng lahat ng items (${items.length} total).`}
+          description={`Complete list of all items (${items.length} total).`}
           actions={
             <button
               type="button"

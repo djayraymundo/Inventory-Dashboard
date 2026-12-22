@@ -36,7 +36,7 @@ const saveButtonClass =
 const actionButtonClass =
   "flex flex-col items-center gap-1 rounded-lg border border-line px-2 py-2 text-xs font-medium text-ink-muted transition-colors hover:bg-surface-muted aria-expanded:border-brand aria-expanded:bg-brand-soft aria-expanded:text-brand";
 
-const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 const SLIDE_MS = 300;
 
@@ -183,9 +183,9 @@ export default function DetailPanel({
               <div>
                 <dt className="text-xs text-ink-subtle">Unit Cost</dt>
                 <dd className="font-medium tabular-nums text-ink">
-                  {peso.format(item.unitCost)}
+                  {usd.format(item.unitCost)}
                   <span className="ml-2 text-xs font-normal text-ink-subtle">
-                    Value {peso.format(item.unitCost * item.quantity)}
+                    Value {usd.format(item.unitCost * item.quantity)}
                   </span>
                 </dd>
               </div>
@@ -206,7 +206,7 @@ export default function DetailPanel({
           {editingCost && (
             <div className="mb-6 rounded-xl border border-line bg-surface-muted/50 p-3">
               <label htmlFor={costId} className="mb-1 block text-xs font-medium text-ink-muted">
-                Unit Cost (₱)
+                Unit Cost ($)
               </label>
               <div className="flex gap-2">
                 <input

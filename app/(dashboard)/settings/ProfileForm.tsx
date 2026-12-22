@@ -41,7 +41,7 @@ export default function ProfileForm({ email, role, fullName, phone, address }: P
         </div>
         <div>
           <h2 className="text-base font-semibold text-ink">Profile</h2>
-          <p className="text-xs text-ink-muted">Ang pangalan mo ang lalabas sa itaas at sa item history.</p>
+          <p className="text-xs text-ink-muted">Your name appears in the top bar and in item history.</p>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export default function ProfileForm({ email, role, fullName, phone, address }: P
             type="tel"
             maxLength={20}
             defaultValue={phone}
-            placeholder="e.g. 0917 123 4567"
+            placeholder="e.g. (555) 123-4567"
             className={fieldClass}
           />
         </Field>
@@ -71,7 +71,7 @@ export default function ProfileForm({ email, role, fullName, phone, address }: P
             rows={2}
             maxLength={300}
             defaultValue={address}
-            placeholder="e.g. 123 Rizal St., Quezon City"
+            placeholder="e.g. 123 Main St., Springfield, IL 62701"
             className={`${fieldClass} resize-none`}
           />
         </Field>
@@ -89,7 +89,7 @@ export default function ProfileForm({ email, role, fullName, phone, address }: P
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-4">
-        <p className="text-xs text-ink-subtle">Ang email at role ay pinapalitan lang ng admin.</p>
+        <p className="text-xs text-ink-subtle">Only an admin can change your email and role.</p>
         <SubmitButton />
       </div>
     </form>

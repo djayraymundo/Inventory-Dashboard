@@ -17,8 +17,8 @@ export interface UserRow {
 }
 
 function formatDate(value: string | null) {
-  if (!value) return "Hindi pa nakaka-login";
-  return new Date(value).toLocaleDateString("en-PH", {
+  if (!value) return "Never signed in";
+  return new Date(value).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -38,7 +38,7 @@ export default function UsersTable({
   const [isPending, startTransition] = useTransition();
 
   function handleDelete(user: UserRow) {
-    if (!confirm(`Tanggalin ang account ni ${user.name} (${user.email})? Hindi na siya makakapag-login.`)) {
+    if (!confirm(`Remove the account for ${user.name} (${user.email})? They will no longer be able to sign in.`)) {
       return;
     }
     setDeletingId(user.id);
@@ -98,7 +98,7 @@ export default function UsersTable({
                     </span>
                     <span className="font-medium text-ink">
                       {user.name}
-                      {user.id === currentUserId && <span className="ml-2 text-xs text-ink-subtle">(ikaw)</span>}
+                      {user.id === currentUserId && <span className="ml-2 text-xs text-ink-subtle">(you)</span>}
                     </span>
                   </span>
                 </td>
