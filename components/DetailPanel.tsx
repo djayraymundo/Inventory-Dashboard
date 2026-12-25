@@ -3,15 +3,12 @@
 import { useEffect, useId, useState } from "react";
 import {
   X,
-  Package,
-  MapPin,
-  Building2,
   Boxes,
   StickyNote,
   History as HistoryIcon,
 } from "lucide-react";
 import { HistoryEventType, InventoryItem } from "@/lib/types";
-import { quantityError } from "@/lib/units";
+import { formatQuantity, quantityError } from "@/lib/units";
 import StatusBadge from "./StatusBadge";
 
 interface DetailPanelProps {
@@ -39,6 +36,7 @@ const actionButtonClass =
   "flex flex-col items-center gap-1 rounded-lg border border-line px-2 py-2 text-xs font-medium text-ink-muted transition-colors hover:bg-surface-muted aria-expanded:border-brand aria-expanded:bg-brand-soft aria-expanded:text-brand";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
 
 const SLIDE_MS = 300;
 
@@ -136,51 +134,42 @@ export default function DetailPanel({
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-5">
-          <div className="mb-5 flex items-start gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-surface-muted ring-1 ring-inset ring-line">
-              <Package className="h-7 w-7 text-ink-subtle" aria-hidden="true" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h3 className="text-lg font-semibold leading-snug text-ink">{item.name}</h3>
-              <div className="mt-1 flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs text-ink-subtle">{item.itemNumber}</span>
-                <StatusBadge status={item.status} />
-              </div>
+          <div className="mb-4">
+            <h3 className="text-lg font-semibold leading-snug text-ink wrap-anywhere">{item.name}</h3>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs text-ink-subtle">{item.itemNumber}</span>
+              <StatusBadge status={item.status} />
             </div>
           </div>
 
-          <dl className="mb-6 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl border border-line p-4 text-sm">
-            <div>
+          {/* Ruled like the paper stock card on /welcome. */}
+          <dl className="mb-6 grid grid-cols-2 border-y-2 border-brand-strong text-sm wrap-anywhere *:border-rule *:py-2 [&>*+*]:border-t">
+            <div className="col-span-2">
+              <dt className="text-xs text-ink-subtle">Quantity</dt>
+              <dd className="flex flex-wrap items-baseline gap-x-2 text-ink">
+                <span className="font-sign text-6xl/none font-bold tracking-[-0.01em]">{formatQuantity(item.quantity)}</span>
+                <span className="font-medium">{item.unit}</span>
+              </dd>
+            </div>
+            <div className="border-r pr-3">
               <dt className="text-xs text-ink-subtle">SKU</dt>
               <dd className="font-mono text-xs font-medium text-ink">{item.sku}</dd>
             </div>
-            <div>
+            <div className="pl-3">
               <dt className="text-xs text-ink-subtle">Batch #</dt>
               <dd className="font-mono text-xs font-medium text-ink">{item.batchNumber}</dd>
             </div>
-            <div>
+            <div className="border-r pr-3">
               <dt className="text-xs text-ink-subtle">Category</dt>
               <dd className="font-medium text-ink">{item.category}</dd>
             </div>
-            <div>
-              <dt className="text-xs text-ink-subtle">Quantity</dt>
-              <dd className="font-medium tabular-nums text-ink">
-                {item.quantity} {item.unit}
-              </dd>
+            <div className="pl-3">
+              <dt className="text-xs text-ink-subtle">Supplier</dt>
+              <dd className="font-medium text-ink">{item.supplier}</dd>
             </div>
             <div className="col-span-2">
               <dt className="text-xs text-ink-subtle">Location</dt>
-              <dd className="flex items-center gap-1 font-medium text-ink">
-                <MapPin className="h-3.5 w-3.5 text-ink-subtle" aria-hidden="true" />
-                {item.location}
-              </dd>
-            </div>
-            <div className="col-span-2">
-              <dt className="text-xs text-ink-subtle">Supplier</dt>
-              <dd className="flex items-center gap-1 font-medium text-ink">
-                <Building2 className="h-3.5 w-3.5 text-ink-subtle" aria-hidden="true" />
-                {item.supplier}
-              </dd>
+              <dd className="font-medium text-ink">{item.location}</dd>
             </div>
             <div className="col-span-2 flex items-end justify-between gap-2">
               <div>
@@ -199,7 +188,7 @@ export default function DetailPanel({
                   setCostInput(String(item.unitCost));
                 }}
                 aria-expanded={editingCost}
-                className="text-xs font-medium text-brand hover:underline"
+                className="shrink-0 text-xs font-medium text-brand hover:underline"
               >
                 Edit cost
               </button>
@@ -239,10 +228,10 @@ export default function DetailPanel({
           )}
 
           <div className="mb-6">
-            <div className="mb-2 flex items-center justify-between text-sm">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 text-sm">
               <span className="font-medium text-ink">Stock Level</span>
               <span className="tabular-nums text-ink-muted">
-                {item.quantity} / min {item.minThreshold} {item.unit}
+                {formatQuantity(item.quantity)} / min {formatQuantity(item.minThreshold)} {item.unit}
               </span>
             </div>
             <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-surface-muted">
@@ -258,7 +247,7 @@ export default function DetailPanel({
             </div>
             <div className="mt-1 flex justify-between text-[11px] tabular-nums text-ink-subtle">
               <span>0</span>
-              <span>Threshold: {item.minThreshold}</span>
+              <span>Threshold: {formatQuantity(item.minThreshold)}</span>
             </div>
           </div>
 

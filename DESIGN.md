@@ -5,7 +5,8 @@ colors:
   signal-blue: "#2563eb"
   signal-blue-deep: "#1d4ed8"
   signal-blue-wash: "#eff6ff"
-  desk-frame: "#0f172b"
+  desk-frame: "#1e3a8a"
+  card-rule: "#a9bdf3"
   canvas: "#f8fafc"
   surface: "#ffffff"
   surface-muted: "#f1f5f9"
@@ -24,17 +25,23 @@ colors:
   stock-out-ink: "#c10007"
 typography:
   headline:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "30px"
-    fontWeight: 600
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "36px"
+    fontWeight: 700
     lineHeight: "36px"
-    letterSpacing: "-0.025em"
+    letterSpacing: "-0.01em"
   figure:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "30px"
-    fontWeight: 600
-    lineHeight: 1.375
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "36px"
+    fontWeight: 700
+    lineHeight: "36px"
     fontFeature: "tnum"
+  balance:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "60px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.01em"
   title:
     fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "16px"
@@ -142,21 +149,21 @@ components:
 
 **Creative North Star: "The Control Desk"**
 
-StockPilot looks like a calm operator's console. A dark navigation frame holds the edge of the screen and stays put, while the work happens on a light, open desk beside it. The frame says where you are; the desk shows what you have.
+StockPilot looks like a calm operator's console. A deep blue navigation frame holds the edge of the screen and stays put, while the work happens on a light, open desk beside it. The frame says where you are; the desk shows what you have.
 
 The desk is quiet so signals can be seen. Most of the screen is white, pale slate and thin lines. Blue marks what you can act on or have selected, and green, amber and red report the state of stock. A low item should catch the eye without anyone hunting for it.
 
 It rejects two things. It is not a cluttered old ERP, with tiny text, crowded toolbars and heavy grids. It is not a rainbow dashboard, where color is decoration and stops meaning anything.
 
 **Key Characteristics:**
-- Dark fixed frame, light work area.
+- Deep blue fixed frame, light work area.
 - Color reserved for action, selection and state.
 - Compact 14px text with room around it.
 - Numbers aligned for comparison; item codes set apart in monospace.
 - Details open beside the list, so the list stays in view.
 - Light theme only.
 
-This describes the signed-in app. The public page (`/welcome`) and the sign-in page (`/login`) share a bolder look of their own, described in **Front Door** below. It does not apply inside the app.
+This describes the signed-in app. The public page (`/welcome`) and the sign-in page (`/login`) share a bolder look, described in **Front Door** below. The app borrows a few quiet pieces of it, listed under **What the app borrows**, and nothing else.
 
 ## Colors
 
@@ -174,8 +181,8 @@ Each state has a strong color for dots and bars, a wash for badge backgrounds, a
 - **Stock Out** (#fb2c36, wash #fef2f2, ink #c10007): out of stock, errors, delete and sign-out actions, and count badges in the sidebar and top bar.
 
 ### Neutral
-- **Desk Frame** (#0f172b): the sidebar.
-- **Profile band:** the Settings profile card is topped by an 80px band running from Desk Frame to a deep blue (#1447e6). It is the only gradient in the app.
+- **Desk Frame** (#1e3a8a): the sidebar, the 80px band on the Settings profile card, and the lines of the small rack drawings. A deeper, calmer step of the login page blue. There are no gradients in the app.
+- **Card Rule** (#a9bdf3): thin ruled lines in the item panel.
 - **Canvas** (#f8fafc): the page behind everything.
 - **Surface** (#ffffff): cards, tables, the top bar, panels and dialogs.
 - **Surface Muted** (#f1f5f9): table headers, row hover, and secondary button hover.
@@ -191,18 +198,18 @@ Each state has a strong color for dots and bars, a wash for badge backgrounds, a
 
 History dots are the one place with a wider set, because each color names an event type: Received green (#00bc7d), Moved blue (#2b7fff), Adjusted amber (#fe9a00), Restocked purple (#ad46ff), Note slate (#90a1b9), Stock Out ink (#0f172a), because stock leaving is normal and not a warning. The event name always sits beside the dot.
 
-**Known exception:** the "Coming soon" box on Reports uses an indigo icon tile that carries no meaning. Do not copy it into the finished page.
-
 ## Typography
 
+**Sign Font:** Barlow Condensed Bold (with Arial Narrow)
 **Body Font:** Geist (with ui-sans-serif, system-ui)
 **Label/Mono Font:** Geist Mono (with ui-monospace, SFMono-Regular, Menlo)
 
-One plain, even sans does all the work, and hierarchy comes from size and weight. The mono is only for codes.
+One plain, even sans does the work, and hierarchy comes from size and weight. The sign font marks where you are and the numbers that matter most. The mono is only for codes.
 
 ### Hierarchy
-- **Headline** (600, 30px/36px, -0.025em; 24px/32px below 640px): one page title per screen.
-- **Figure** (600, 30px, 1.375; 24px below 640px; tabular): KPI values.
+- **Headline** (sign font, 700, 36px/36px, -0.01em; 28px/32px below 640px): one page title per screen.
+- **Figure** (sign font, 700, 36px/36px; 28px/32px below 640px): the Dashboard KPI values.
+- **Balance** (sign font, 700, 60px/60px, -0.01em): the current quantity in the item panel, with its unit beside it in Body.
 - **Title** (600, 16px/24px): dialog and item panel headings. The item's own name in the panel steps up to 18px.
 - **Body** (400, 14px/20px): table cells, descriptions and field text.
 - **Action** (500, 14px/20px): buttons, navigation items, and item names in tables.
@@ -212,6 +219,8 @@ One plain, even sans does all the work, and hierarchy comes from size and weight
 Sidebar group names use 11px, 600, uppercase, with 0.05em tracking. Headers in the Low Stock and Users tables use 12px, 500, uppercase, with 0.025em tracking.
 
 ### Named Rules
+**The Sign Rule.** Inside the app, Barlow Condensed is allowed in three places only: page titles, the Dashboard KPI values, and the item panel's current balance. Everything else is Geist, including every other number.
+
 **The Code Rule.** Item numbers, SKUs and batch numbers are set in mono at 12px. Names, places and quantities never are.
 
 **The Lined-Up Numbers Rule.** Quantities and money use tabular figures, and quantity columns align right.
@@ -271,7 +280,7 @@ Small, steady pills: 20px high, fully round, 12px text at 500, with a 6px dot, t
 ### Cards
 - **KPI card:** white, 14px corners, a 1px outline of Ink at 10%, and 16px padding. Name on top, large figure, short note, and a quiet 20px icon in the corner.
 - **Panel frame:** white, 14px corners, Line border and hairline shadow. Holds the Low Stock and Users tables and Settings sections.
-- **Empty or unbuilt area:** centered icon, a short title, and one line of explanation.
+- **Empty or unbuilt area:** the shared `EmptyState` component: one small rack drawing, a short title, and one line of explanation. An empty bin means nothing matched, a loaded pallet means nothing to list yet or nothing to restock, and an empty rack means not built yet. In a table it is as wide as the visible area, so phones show it without sideways scrolling.
 
 ### Fields
 - **Form field:** white, Line border, 10px corners, 8px by 12px padding, hairline shadow. Focus turns the border Signal Blue with a 2px ring at 20%.
@@ -285,17 +294,18 @@ The main tool on the desk. Rows are split by single lines with no vertical rules
 - **Simple table (Low Stock and Users):** uppercase 12px header that stays in view, and 12px by 16px cell padding.
 
 ### Navigation
-- **Sidebar item:** 14px at 500, 8px by 12px padding, 10px corners, pale slate text (#cad5e2). Hover adds 5% white. The current page has 10% white, white text and a light blue icon (#50a2ff).
-- **Collapsed:** icons only, with the name on hover and a red dot in place of the low stock count.
+- **Sidebar item:** 14px at 500, 8px by 12px padding, 10px corners, pale blue text (#dbeafe). Hover adds 14% white and turns the text white. The current page is a white block with Signal Blue Deep text and icon. Keyboard focus is a 2px white outline.
+- **Low stock count:** red ink (#c10007) on a white circle, or white on red when Low Stock is the current page.
+- **Collapsed:** icons only, with the name on hover and a red dot with a white ring in place of the low stock count.
 
 ### Item panel (signature)
-Opens beside the list so staff can move from item to item without losing their place. It holds the item's facts, a stock bar with a marker at the minimum threshold, edit forms that open in place, and a history timeline with colored dots. Three equal actions sit at the bottom: Update Qty, Add Note and View History.
+Opens beside the list so staff can move from item to item without losing their place. The facts are ruled like the paper stock card: 2px Signal Blue Deep above and below, 1px Card Rule between, with the current balance first and largest. Long names, codes and suppliers wrap instead of overflowing. Below them are a stock bar with a marker at the minimum threshold, edit forms that open in place, and a history timeline with colored dots. Three equal actions sit at the bottom: Update Qty, Add Note and View History.
 
 It slides and fades in from the right over 300ms with a quick start and soft landing (`cubic-bezier(0.32, 0.72, 0, 1)`) and leaves the same way. The sidebar moves over 200ms. Both stop moving when the user asks for reduced motion.
 
 ## Front Door
 
-**Applies to `/welcome` and `/login` only.** Nothing here carries into the signed-in app.
+**Applies to `/welcome` and `/login`.** The signed-in app takes only what is listed under **What the app borrows**.
 
 The idea is a warehouse and its stock cards. Everything looks drawn or printed: flat blue, white lines, ruled paper, stamped marks.
 
@@ -315,7 +325,7 @@ The idea is a warehouse and its stock cards. Everything looks drawn or printed: 
 - **Geist** for all reading text, 16px to 18px, and never under 14px. **Geist Mono** for codes, as in the app.
 
 ### The rack drawing
-`app/welcome/RackDrawing.tsx` is one isometric line drawing in code, used by both pages. Lines are 1.7 for edges and 0.95 for detail, and shapes are filled with the field color so near parts hide far ones.
+`app/welcome/RackDrawing.tsx` is one isometric line drawing in code, used by both pages. `RackSketch` in the same file draws single parts of it for the app. Lines are 1.7 for edges and 0.95 for detail, and shapes are filled with the field color so near parts hide far ones.
 - On `/welcome` it carries seven shelf tags that match the feature list. Pointing at a tag or its feature turns both white and dims the rest.
 - On `/login` it is cropped, has no tags, does not move, and is hidden from screen readers.
 - On phones the pallet and drums move in front of the rack, and tags stay at least 8px from the screen edge.
@@ -328,6 +338,15 @@ The idea is a warehouse and its stock cards. Everything looks drawn or printed: 
 
 ### Motion
 Two moments: the rack assembles once on load, and each stock card line writes itself in once, in under a second, when it enters the screen. Never tie either one to scroll position, so nothing can stop half drawn. Both are off when the user asks for reduced motion. With JavaScript off, the card is simply there, filled in.
+
+### What the app borrows
+Staff use the app all day, so speed and readability come first.
+- **Blue:** the sidebar and the Settings profile band, in the deeper Desk Frame blue.
+- **Barlow Condensed:** only where the Sign Rule allows it.
+- **Ruled lines:** the item panel's facts.
+- **The rack drawing:** small parts in blue on white, and only in empty states and the Reports placeholder. Never behind a table or form.
+
+Not borrowed: page-load animation, number tags, stamps, perforated edges, and full blue backgrounds behind work areas.
 
 ## Do's and Don'ts
 
@@ -343,5 +362,5 @@ Two moments: the rack assembles once on load, and each stock card line writes it
 - **Don't** build a cluttered old ERP: no crowded toolbars, no heavy grid lines, and no table cell text below 12px.
 - **Don't** build a rainbow dashboard: no color used for decoration instead of status or action.
 - **Don't** use green, amber or red outside stock state, success and error messages, destructive actions, counts that need attention, and the history dots.
-- **Don't** bring the Front Door look (Barlow Condensed, blue fields, the rack drawing) into the signed-in app.
-- **Don't** copy the indigo tile from the "Coming soon" box into finished pages.
+- **Don't** bring more of the Front Door look into the signed-in app than **What the app borrows** lists.
+- **Don't** make text smaller or show fewer rows for the sake of style.

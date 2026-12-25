@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { createColumnHelper, useTable, type ColumnFiltersState, type SortingState } from "@tanstack/react-table";
-import { ChevronDown, PackageSearch, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { InventoryItem } from "@/lib/types";
+import { formatQuantity } from "@/lib/units";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -22,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import EmptyState from "./EmptyState";
 import StatusBadge from "./StatusBadge";
 import { SortHeader, TablePager, features } from "./table-parts";
 
@@ -61,14 +63,17 @@ const columns = col.columns([
     header: ({ column }) => <SortHeader label="Location" column={column} />,
     sortFn: "text",
   }),
-  col.accessor("quantity", {
+  // Both forms so the search matches 12345 and 12,345. Sorting uses the number itself, largest first.
+  col.accessor((item) => `${item.quantity} ${formatQuantity(item.quantity)}`, {
+    id: "quantity",
     header: ({ column }) => <SortHeader label="Quantity" column={column} alignEnd />,
     cell: ({ row }) => (
       <div className="text-right tabular-nums">
-        {row.original.quantity} <span className="text-muted-foreground">{row.original.unit}</span>
+        {formatQuantity(row.original.quantity)} <span className="text-muted-foreground">{row.original.unit}</span>
       </div>
     ),
-    sortFn: "basic",
+    sortFn: (a, b) => a.original.quantity - b.original.quantity,
+    sortDescFirst: true,
   }),
   col.accessor("status", {
     header: ({ column }) => <SortHeader label="Status" column={column} />,
@@ -172,7 +177,7 @@ export default function InventoryDataTable({
         </DropdownMenu>
       </div>
 
-      <div className="overflow-hidden rounded-lg border bg-card">
+      <div className="@container overflow-hidden rounded-lg border bg-card">
         <Table>
           <TableHeader className="bg-muted/60">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -220,12 +225,15 @@ export default function InventoryDataTable({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={columns.length} className="py-16 text-center">
-                  <PackageSearch className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
-                  <p className="mt-3 text-sm font-medium">No items match your filters</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Try clearing the category or changing your search.
-                  </p>
+                <TableCell colSpan={columns.length} className="p-0">
+                  {/* As wide as the visible part of the table, so phones show it without sideways scrolling. */}
+                  <div className="sticky left-0 w-[100cqw]">
+                    <EmptyState
+                      drawing="bin"
+                      title="No items match your filters"
+                      note="Try clearing the category or changing your search."
+                    />
+                  </div>
                 </TableCell>
               </TableRow>
             )}

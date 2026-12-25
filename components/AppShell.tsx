@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { signFont } from "@/app/fonts/sign";
 import Sidebar from "./Sidebar";
 
 interface AppShellContextValue {
@@ -35,7 +36,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <AppShellContext.Provider value={{ openNav: () => setNavOpen(true), navTriggerRef, navOpen }}>
-      <div className="flex min-h-screen">
+      <div className={`flex min-h-screen ${signFont.variable}`}>
         <Sidebar
           open={navOpen}
           onClose={closeNav}

@@ -6,7 +6,7 @@ import { Combobox } from "@base-ui/react/combobox";
 import { Search, X } from "lucide-react";
 import { Movement, saveErrorMessage, useInventory } from "@/lib/inventory-context";
 import { InventoryItem } from "@/lib/types";
-import { quantityError, round3 } from "@/lib/units";
+import { formatQuantity, quantityError, round3 } from "@/lib/units";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -27,7 +27,7 @@ function lineError(line: Line, item: InventoryItem, out: boolean) {
   const error = quantityError(line.units, item.unit, "Units");
   if (error) return error;
   if (Number(line.units) === 0) return "Enter more than 0.";
-  if (out && Number(line.units) > item.quantity) return `Only ${item.quantity} ${item.unit} on hand.`;
+  if (out && Number(line.units) > item.quantity) return `Only ${formatQuantity(item.quantity)} ${item.unit} on hand.`;
   return null;
 }
 
@@ -249,10 +249,11 @@ export default function MovementForm() {
                     </div>
                     <p className="col-start-1 text-sm tabular-nums text-ink-muted sm:col-start-3 sm:text-right">
                       {problem ? (
-                        `${item.quantity} ${item.unit} on hand`
+                        `${formatQuantity(item.quantity)} ${item.unit} on hand`
                       ) : (
                         <>
-                          {item.quantity} → <span className="font-medium text-ink">{round3(item.quantity + units)}</span>{" "}
+                          {formatQuantity(item.quantity)} →{" "}
+                          <span className="font-medium text-ink">{formatQuantity(round3(item.quantity + units))}</span>{" "}
                           {item.unit}
                         </>
                       )}
@@ -335,7 +336,7 @@ export default function MovementForm() {
                             </span>
                           </span>
                           <span className="shrink-0 tabular-nums text-ink-muted">
-                            {item.quantity} {item.unit}
+                            {formatQuantity(item.quantity)} {item.unit}
                           </span>
                         </Combobox.Item>
                       )}
