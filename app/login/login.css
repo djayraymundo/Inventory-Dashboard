@@ -1,0 +1,82 @@
+/* /login only. Shares the rack drawing and sign font with /welcome. */
+.login {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr;
+  background: #fff;
+}
+.login-scene {
+  position: relative;
+  height: clamp(6rem, 19dvh, 11rem);
+  overflow: hidden;
+  background: #1d4ed8;
+}
+.login-scene .rack {
+  position: absolute;
+  top: -8.5rem;
+  right: -2rem;
+  width: 72rem;
+}
+.login-side {
+  display: grid;
+  align-items: start;
+  padding: 1.5rem 1.25rem;
+}
+.login-form {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+.login h1 {
+  color: #1d4ed8;
+  font-family: var(--font-sign), "Arial Narrow", sans-serif;
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.login-lead {
+  margin: 0.375rem 0 1.25rem;
+  color: #475569;
+}
+.login-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  color: #475569;
+  font-size: 0.875rem;
+}
+.login-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #1d4ed8;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (width >= 48rem) {
+  .login {
+    grid-template-rows: none;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .login-scene {
+    height: auto;
+  }
+  .login-scene .rack {
+    top: 50%;
+    right: -8%;
+    width: auto;
+    height: 125%;
+    transform: translateY(-50%);
+  }
+  .login-side {
+    align-items: center;
+    padding: 3rem 2rem;
+  }
+  .login-lead {
+    margin: 0.75rem 0 2rem;
+    font-size: 1.125rem;
+  }
+}

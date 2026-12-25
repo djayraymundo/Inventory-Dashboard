@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
-import { modalField } from "@/components/Modal";
 import { login } from "./actions";
 
 function SubmitButton() {
@@ -12,7 +11,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-70"
+      className="flex w-full items-center justify-center gap-2 min-h-12 rounded bg-brand-strong px-4 py-2.5 text-base font-semibold text-white hover:bg-[#1e3a8a] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-strong disabled:cursor-not-allowed disabled:opacity-70"
     >
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />}
       {pending ? "Signing in..." : "Sign in"}
@@ -20,7 +19,8 @@ function SubmitButton() {
   );
 }
 
-const inputClass = modalField;
+const inputClass =
+  "w-full rounded border border-[#a9bdf3] bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-subtle focus:border-brand-strong focus:outline-hidden focus:ring-2 focus:ring-brand-strong/30";
 
 export default function LoginForm({ from }: { from: string }) {
   const [state, formAction] = useFormState(login, {});
@@ -74,7 +74,7 @@ export default function LoginForm({ from }: { from: string }) {
       </div>
 
       {state.error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">
           {state.error}
         </p>
       )}

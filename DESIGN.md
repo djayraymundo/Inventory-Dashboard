@@ -6,7 +6,6 @@ colors:
   signal-blue-deep: "#1d4ed8"
   signal-blue-wash: "#eff6ff"
   desk-frame: "#0f172b"
-  desk-night: "#020618"
   canvas: "#f8fafc"
   surface: "#ffffff"
   surface-muted: "#f1f5f9"
@@ -157,6 +156,8 @@ It rejects two things. It is not a cluttered old ERP, with tiny text, crowded to
 - Details open beside the list, so the list stays in view.
 - Light theme only.
 
+This describes the signed-in app. The public page (`/welcome`) and the sign-in page (`/login`) share a bolder look of their own, described in **Front Door** below. It does not apply inside the app.
+
 ## Colors
 
 Cool slate neutrals, one working blue, and three stock signals.
@@ -174,8 +175,7 @@ Each state has a strong color for dots and bars, a wash for badge backgrounds, a
 
 ### Neutral
 - **Desk Frame** (#0f172b): the sidebar.
-- **Desk Night** (#020618): the login page background, under a soft blue glow from the top.
-- **Profile band:** the Settings profile card is topped by an 80px band running from Desk Frame to a deep blue (#1447e6). It and the login glow are the only gradients in the app.
+- **Profile band:** the Settings profile card is topped by an 80px band running from Desk Frame to a deep blue (#1447e6). It is the only gradient in the app.
 - **Canvas** (#f8fafc): the page behind everything.
 - **Surface** (#ffffff): cards, tables, the top bar, panels and dialogs.
 - **Surface Muted** (#f1f5f9): table headers, row hover, and secondary button hover.
@@ -239,7 +239,7 @@ Page content is mostly flat, separated by thin lines and a small shift in tone b
 - **Hairline** (`0 1px 2px 0 rgb(0 0 0 / 0.05)`): fields, primary buttons, and the Low Stock and Users table frames.
 - **Menu** (`0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`): the category filter menu.
 - **Popover** (`0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`): the account menu.
-- **Overlay** (`0 25px 50px -12px rgb(0 0 0 / 0.25)`): item panel, dialogs, the mobile navigation drawer, and the login card.
+- **Overlay** (`0 25px 50px -12px rgb(0 0 0 / 0.25)`): item panel, dialogs, and the mobile navigation drawer.
 
 The page dims behind overlays: 45% near-black with a 2px blur behind dialogs, 50% behind the mobile drawer, and 30% behind the item panel below 1024px. The sticky top bar is 80% white with a light blur.
 
@@ -251,7 +251,7 @@ Gently rounded and consistent. Corners grow with the size of the thing.
 - **Menu items:** 8px.
 - **Buttons, fields, navigation items, and the main inventory table:** 10px.
 - **Cards, the other table frames, and the account menu:** 14px.
-- **Dialogs and the login card:** 16px.
+- **Dialogs:** 16px.
 - **Badges, avatars, dots and stock bars:** fully round.
 
 Borders are 1px in Line. A dashed border marks a place that is not built yet. Icons are Lucide outlines, 16px beside text and 20px on their own.
@@ -293,6 +293,42 @@ Opens beside the list so staff can move from item to item without losing their p
 
 It slides and fades in from the right over 300ms with a quick start and soft landing (`cubic-bezier(0.32, 0.72, 0, 1)`) and leaves the same way. The sidebar moves over 200ms. Both stop moving when the user asks for reduced motion.
 
+## Front Door
+
+**Applies to `/welcome` and `/login` only.** Nothing here carries into the signed-in app.
+
+The idea is a warehouse and its stock cards. Everything looks drawn or printed: flat blue, white lines, ruled paper, stamped marks.
+
+### Color
+- **Field:** flat Signal Blue Deep (#1d4ed8). No gradient, no glow, no shadow.
+- **Paper:** white cards on the field, or on **Card Desk** (#e6edfd), a pale blue ground.
+- **Ink:** white on the field; Ink (#0f172a) and Signal Blue Deep on paper.
+- **Rules:** 2px Signal Blue Deep for main lines, 1px **Card Rule** (#a9bdf3) for the rest.
+- **Low** keeps the app's amber ink (#973c00), and always shows the word.
+
+### Type
+- **Sign:** Barlow Condensed Bold, self-hosted in `app/fonts` and loaded by `app/fonts/sign.ts`. Sentence case, line height 0.86 to 1, tracking -0.015em.
+  - Landing headline: 9.8vw, from 64px to 176px (60px to 104px on phones).
+  - Section headings: 48px to 96px.
+  - Stock card balances: 80px to 152px.
+  - `/login`: the heading only, 44px to 72px.
+- **Geist** for all reading text, 16px to 18px, and never under 14px. **Geist Mono** for codes, as in the app.
+
+### The rack drawing
+`app/welcome/RackDrawing.tsx` is one isometric line drawing in code, used by both pages. Lines are 1.7 for edges and 0.95 for detail, and shapes are filled with the field color so near parts hide far ones.
+- On `/welcome` it carries seven shelf tags that match the feature list. Pointing at a tag or its feature turns both white and dims the rest.
+- On `/login` it is cropped, has no tags, does not move, and is hidden from screen readers.
+- On phones the pallet and drums move in front of the rack, and tags stay at least 8px from the screen edge.
+
+### Components
+- **Stock card:** white, 2px blue outline, punched hole, two older cards showing behind it. Columns are date, in, out, balance, reason and name, with the balance as the largest thing on the line. Below 768px each line stacks into its own entry. Always labeled "Sample data".
+- **Receiving slip:** the demo form. Perforated top edge, ruled cells with the label inside each one. Focus fills the cell pale blue with a 3px blue outline; errors turn it red with a message.
+- **Buttons:** 4px corners, 2px outline, at least 44px high. Hover swaps the fill and the text color.
+- **Login fields:** 4px corners, Card Rule border, 16px text.
+
+### Motion
+Two moments: the rack assembles once on load, and each stock card line writes itself in once, in under a second, when it enters the screen. Never tie either one to scroll position, so nothing can stop half drawn. Both are off when the user asks for reduced motion. With JavaScript off, the card is simply there, filled in.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -307,4 +343,5 @@ It slides and fades in from the right over 300ms with a quick start and soft lan
 - **Don't** build a cluttered old ERP: no crowded toolbars, no heavy grid lines, and no table cell text below 12px.
 - **Don't** build a rainbow dashboard: no color used for decoration instead of status or action.
 - **Don't** use green, amber or red outside stock state, success and error messages, destructive actions, counts that need attention, and the history dots.
+- **Don't** bring the Front Door look (Barlow Condensed, blue fields, the rack drawing) into the signed-in app.
 - **Don't** copy the indigo tile from the "Coming soon" box into finished pages.
