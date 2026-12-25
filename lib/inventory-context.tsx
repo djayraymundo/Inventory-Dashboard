@@ -94,7 +94,7 @@ export function InventoryProvider({
       setItems((prev) => prev.map((i) => (i.id === id ? updated : i)));
     } catch (error) {
       console.error("Failed to update quantity", error);
-      alert("Hindi na-save ang bagong quantity. Subukan ulit.");
+      alert("Couldn't save the new quantity. Please try again.");
     }
   }
 
@@ -107,14 +107,14 @@ export function InventoryProvider({
         .select(ITEM_SELECT)
         .single();
       if (error) throw error;
-      const event = await insertHistory(id, "Adjusted", `Unit cost updated to ₱${unitCost.toFixed(2)}`);
+      const event = await insertHistory(id, "Adjusted", `Unit cost updated to $${unitCost.toFixed(2)}`);
 
       const updated = toInventoryItem(row as ItemRow);
       updated.history = [event, ...updated.history];
       setItems((prev) => prev.map((i) => (i.id === id ? updated : i)));
     } catch (error) {
       console.error("Failed to update unit cost", error);
-      alert("Hindi na-save ang bagong unit cost. Subukan ulit.");
+      alert("Couldn't save the new unit cost. Please try again.");
     }
   }
 
@@ -126,7 +126,7 @@ export function InventoryProvider({
       );
     } catch (error) {
       console.error("Failed to add note", error);
-      alert("Hindi na-save ang note. Subukan ulit.");
+      alert("Couldn't save the note. Please try again.");
     }
   }
 

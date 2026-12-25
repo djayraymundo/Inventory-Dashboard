@@ -39,7 +39,7 @@ export default function ResetPasswordModal({ user, onClose }: { user: UserRow; o
               className={modalField}
             />
             <span className="mt-1 block text-xs text-ink-subtle">
-              Ibigay ito sa user at sabihan siyang palitan ito sa Settings.
+              Share this with the user and ask them to change it in Settings.
             </span>
           </label>
 

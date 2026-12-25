@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T16:12:00.576Z",
+  "title": "Design System: StockPilot",
+  "extensions": {
+    "colorMeta": {
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#00052e",
+          "#001765",
+          "#0030a6",
+          "#1754db",
+          "#407dfe",
+          "#7ea9ff",
+          "#bad2ff",
+          "#e6efff"
+        ]
+      },
+      "signal-blue-deep": {
+        "role": "primary",
+        "displayName": "Signal Blue Deep",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#00042e",
+          "#01136a",
+          "#0427b3",
+          "#2052dc",
+          "#467cfe",
+          "#80a9ff",
+          "#bbd1fe",
+          "#e7effe"
+        ]
+      },
+      "signal-blue-wash": {
+        "role": "primary",
+        "displayName": "Signal Blue Wash",
+        "canonical": "#eff6ff",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#212429",
+          "#3d434a",
+          "#5e646b",
+          "#80878f",
+          "#a5abb4",
+          "#ced1d6",
+          "#edeef0"
+        ]
+      },
+      "desk-frame": {
+        "role": "neutral",
+        "displayName": "Desk Frame",
+        "canonical": "#0f172b",
+        "tonalRamp": [
+          "#080b12",
+          "#1e2432",
+          "#384259",
+          "#58637c",
+          "#7b86a0",
+          "#9fabc6",
+          "#cad1e0",
+          "#eceef4"
+        ]
+      },
+      "desk-night": {
+        "role": "neutral",
+        "displayName": "Desk Night",
+        "canonical": "#020618",
+        "tonalRamp": [
+          "#080b12",
+          "#1d2432",
+          "#374259",
+          "#57637c",
+          "#7a86a1",
+          "#9eabc6",
+          "#cad1e1",
+          "#eceef4"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232425",
+          "#414244",
+          "#626365",
+          "#848688",
+          "#a9abad",
+          "#d0d1d2",
+          "#eeeeef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Surface Muted",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222426",
+          "#404346",
+          "#606467",
+          "#83878a",
+          "#a7abaf",
+          "#cfd1d3",
+          "#eeeeef"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#212428",
+          "#3e4349",
+          "#5f646b",
+          "#81878e",
+          "#a6abb3",
+          "#ced1d5",
+          "#edeef0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#080b12",
+          "#1e2431",
+          "#384258",
+          "#58637b",
+          "#7b869f",
+          "#9fabc5",
+          "#cad1e0",
+          "#eceef4"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#070b11",
+          "#1c2530",
+          "#364356",
+          "#566479",
+          "#78879d",
+          "#9cacc3",
+          "#c9d2de",
+          "#ebeff3"
+        ]
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Ink Subtle",
+        "canonical": "#64748b",
+        "tonalRamp": [
+          "#070b12",
+          "#1b2532",
+          "#354358",
+          "#55647b",
+          "#77879f",
+          "#9bacc5",
+          "#c8d2e0",
+          "#ebeff4"
+        ]
+      },
+      "stock-ok": {
+        "role": "status",
+        "displayName": "Stock Ok",
+        "canonical": "#00bc7d",
+        "tonalRamp": [
+          "#001006",
+          "#002d1a",
+          "#005032",
+          "#02764d",
+          "#099f69",
+          "#26c889",
+          "#9fe3be",
+          "#def5e8"
+        ]
+      },
+      "stock-ok-wash": {
+        "role": "status",
+        "displayName": "Stock Ok Wash",
+        "canonical": "#ecfdf5",
+        "tonalRamp": [
+          "#080c0a",
+          "#1e2622",
+          "#384640",
+          "#596760",
+          "#7b8a83",
+          "#9fafa8",
+          "#cbd3cf",
+          "#ecefee"
+        ]
+      },
+      "stock-ok-ink": {
+        "role": "status",
+        "displayName": "Stock Ok Ink",
+        "canonical": "#007a55",
+        "tonalRamp": [
+          "#001007",
+          "#002c1c",
+          "#005036",
+          "#057652",
+          "#389b74",
+          "#61c198",
+          "#aedec6",
+          "#e2f3eb"
+        ]
+      },
+      "stock-low": {
+        "role": "status",
+        "displayName": "Stock Low",
+        "canonical": "#fe9a00",
+        "tonalRamp": [
+          "#160700",
+          "#371d00",
+          "#603700",
+          "#8d5403",
+          "#be7200",
+          "#f09104",
+          "#fcc590",
+          "#ffebd8"
+        ]
+      },
+      "stock-low-wash": {
+        "role": "status",
+        "displayName": "Stock Low Wash",
+        "canonical": "#fffbeb",
+        "tonalRamp": [
+          "#0c0b07",
+          "#26241c",
+          "#464236",
+          "#676356",
+          "#8a8678",
+          "#afab9c",
+          "#d3d1c9",
+          "#efeeeb"
+        ]
+      },
+      "stock-low-ink": {
+        "role": "status",
+        "displayName": "Stock Low Ink",
+        "canonical": "#973c00",
+        "tonalRamp": [
+          "#1b0300",
+          "#411400",
+          "#6f2a00",
+          "#9f440e",
+          "#c7683a",
+          "#f18d5f",
+          "#fbc3aa",
+          "#ffeae0"
+        ]
+      },
+      "stock-out": {
+        "role": "status",
+        "displayName": "Stock Out",
+        "canonical": "#fb2c36",
+        "tonalRamp": [
+          "#210000",
+          "#4b0005",
+          "#81000e",
+          "#bc001b",
+          "#f42230",
+          "#ff7f76",
+          "#febfb8",
+          "#fee9e6"
+        ]
+      },
+      "stock-out-wash": {
+        "role": "status",
+        "displayName": "Stock Out Wash",
+        "canonical": "#fef2f2",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#282222",
+          "#494040",
+          "#6a6060",
+          "#8e8383",
+          "#b3a8a8",
+          "#d5cfcf",
+          "#f0eeee"
+        ]
+      },
+      "stock-out-ink": {
+        "role": "status",
+        "displayName": "Stock Out Ink",
+        "canonical": "#c10007",
+        "tonalRamp": [
+          "#210000",
+          "#4c0000",
+          "#820002",
+          "#bc0007",
+          "#e93f34",
+          "#ff7f70",
+          "#febfb6",
+          "#fee9e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One page title per screen."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "KPI values."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dialog and item panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Table cells, descriptions and field text."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Buttons, navigation items and item names in tables."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, badges and notes."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Item numbers, SKUs and batch numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hairline",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "fields, primary buttons, and the Low Stock and Users table frames."
+      },
+      {
+        "name": "menu",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "the category filter menu."
+      },
+      {
+        "name": "popover",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "the account menu."
+      },
+      {
+        "name": "overlay",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "item panel, dialogs, the mobile navigation drawer, and the login card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "panel-slide",
+        "value": "300ms cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Item panel slides and fades in and out."
+      },
+      {
+        "name": "sidebar",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Sidebar collapse and the mobile drawer."
+      },
+      {
+        "name": "hover",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Color changes on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a screen or dialog.",
+      "html": "<button class=\"ds-btn-primary\">Save</button>",
+      "css": ".ds-btn-primary { font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; border-radius: 10px; cursor: pointer; padding: 8px 16px; border: 0; background: #2563eb; color: #fff; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-btn-primary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-btn-primary:hover, .ds-btn-primary:active { background: #1d4ed8; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cancel, close and other quiet actions.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; border-radius: 10px; cursor: pointer; padding: 8px 16px; border: 1px solid #e2e8f0; background: #fff; color: #475569; } .ds-btn-secondary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-btn-secondary:hover, .ds-btn-secondary:active { background: #f1f5f9; }"
+    },
+    {
+      "name": "Table Control Button",
+      "kind": "button",
+      "refersTo": "button-table",
+      "description": "Filters and paging around the inventory table.",
+      "html": "<button class=\"ds-btn-table\">All categories<svg class=\"ds-btn-table-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-btn-table { font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: 32px; padding: 0 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; } .ds-btn-table:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.25); } .ds-btn-table:hover { background: #f1f5f9; } .ds-btn-table:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labeled text field used in dialogs and Settings.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Supplier</span><input class=\"ds-field-input\" type=\"text\" placeholder=\"Supplier name\"></label>",
+      "css": ".ds-field { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: block; } .ds-field-label { display: block; margin-bottom: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: #475569; } .ds-field-input { font-family: Geist, ui-sans-serif, system-ui, sans-serif; box-sizing: border-box; width: 100%; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; color: #0f172a; font-size: 14px; line-height: 20px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-field-input::placeholder { color: #64748b; } .ds-field-input:focus-visible { outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgb(37 99 235 / 0.2); }"
+    },
+    {
+      "name": "In Stock Badge",
+      "kind": "chip",
+      "refersTo": "badge-in-stock",
+      "description": "Item is above its minimum threshold.",
+      "html": "<span class=\"ds-badge-ok\"><span class=\"ds-badge-ok-dot\"></span>In stock</span>",
+      "css": ".ds-badge-ok { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 4px; height: 20px; box-sizing: border-box; padding: 2px 8px; border: 1px solid rgb(0 155 100 / 0.2); border-radius: 9999px; background: #ecfdf5; color: #007a55; font-size: 12px; line-height: 16px; font-weight: 500; } .ds-badge-ok-dot { width: 6px; height: 6px; border-radius: 50%; background: #00bc7d; }"
+    },
+    {
+      "name": "Low Badge",
+      "kind": "chip",
+      "refersTo": "badge-low",
+      "description": "Item is at or below its minimum threshold.",
+      "html": "<span class=\"ds-badge-low\"><span class=\"ds-badge-low-dot\"></span>Low</span>",
+      "css": ".ds-badge-low { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 4px; height: 20px; box-sizing: border-box; padding: 2px 8px; border: 1px solid rgb(225 113 0 / 0.2); border-radius: 9999px; background: #fffbeb; color: #973c00; font-size: 12px; line-height: 16px; font-weight: 500; } .ds-badge-low-dot { width: 6px; height: 6px; border-radius: 50%; background: #fe9a00; }"
+    },
+    {
+      "name": "Out Badge",
+      "kind": "chip",
+      "refersTo": "badge-out",
+      "description": "Nothing on hand.",
+      "html": "<span class=\"ds-badge-out\"><span class=\"ds-badge-out-dot\"></span>Out</span>",
+      "css": ".ds-badge-out { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 4px; height: 20px; box-sizing: border-box; padding: 2px 8px; border: 1px solid rgb(231 0 11 / 0.2); border-radius: 9999px; background: #fef2f2; color: #c10007; font-size: 12px; line-height: 16px; font-weight: 500; } .ds-badge-out-dot { width: 6px; height: 6px; border-radius: 50%; background: #fb2c36; }"
+    },
+    {
+      "name": "KPI Card",
+      "kind": "card",
+      "refersTo": "kpi-card",
+      "description": "One headline number on the dashboard.",
+      "html": "<div class=\"ds-kpi\"><div class=\"ds-kpi-name\">Total SKUs</div><div class=\"ds-kpi-value\">16</div><div class=\"ds-kpi-note\">Across all locations</div></div>",
+      "css": ".ds-kpi { font-family: Geist, ui-sans-serif, system-ui, sans-serif; padding: 16px; border-radius: 14px; background: #fff; color: #0f172a; box-shadow: 0 0 0 1px rgb(15 23 42 / 0.1); } .ds-kpi-name { font-size: 14px; line-height: 20px; color: #64748b; } .ds-kpi-value { margin: 4px 0; font-size: 30px; line-height: 1.375; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-kpi-note { font-size: 12px; line-height: 16px; color: #64748b; }"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "refersTo": "sidebar",
+      "description": "Navigation links on the dark frame; the first is the current page.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-active\" href=\"#\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg>Dashboard</a><a class=\"ds-nav-item\" href=\"#\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7l9-4 9 4v10l-9 4-9-4z\"/><path d=\"M3 7l9 4 9-4M12 11v10\"/></svg>Inventory</a></nav>",
+      "css": ".ds-nav { font-family: Geist, ui-sans-serif, system-ui, sans-serif; padding: 8px 12px; background: #0f172b; } .ds-nav-item { display: flex; align-items: center; gap: 12px; margin-bottom: 2px; padding: 8px 12px; border-radius: 10px; color: #cad5e2; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-nav-item:hover { background: rgb(255 255 255 / 0.05); color: #fff; } .ds-nav-item:active, .ds-nav-active, .ds-nav-active:hover { background: rgb(255 255 255 / 0.1); color: #fff; } .ds-nav-active .ds-nav-icon { color: #50a2ff; } .ds-nav-item:focus-visible { outline: 2px solid #50a2ff; }"
+    },
+    {
+      "name": "Stock Bar",
+      "kind": "custom",
+      "description": "Quantity against the minimum threshold, from the item panel.",
+      "html": "<div class=\"ds-stock\"><div class=\"ds-stock-head\"><span>Stock Level</span><span class=\"ds-stock-count\">12 / min 25 reams</span></div><div class=\"ds-stock-track\"><div class=\"ds-stock-fill\"></div><div class=\"ds-stock-mark\"></div></div></div>",
+      "css": ".ds-stock { font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 20px; color: #0f172a; } .ds-stock-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 500; } .ds-stock-count { font-weight: 400; color: #475569; font-variant-numeric: tabular-nums; } .ds-stock-track { position: relative; height: 10px; overflow: hidden; border-radius: 9999px; background: #f1f5f9; } .ds-stock-fill { width: 24%; height: 100%; border-radius: 9999px; background: #fe9a00; } .ds-stock-mark { position: absolute; top: 0; left: 50%; width: 2px; height: 100%; background: #475569; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Control Desk",
+    "overview": "StockPilot looks like a calm operator's console. A dark navigation frame holds the edge of the screen and stays put, while the work happens on a light, open desk beside it. The frame says where you are; the desk shows what you have.\n\nThe desk is quiet so signals can be seen. Most of the screen is white, pale slate and thin lines. Blue marks what you can act on or have selected, and green, amber and red report the state of stock. A low item should catch the eye without anyone hunting for it.\n\nIt rejects two things. It is not a cluttered old ERP, with tiny text, crowded toolbars and heavy grids. It is not a rainbow dashboard, where color is decoration and stops meaning anything.",
+    "keyCharacteristics": [
+      "Dark fixed frame, light work area.",
+      "Color reserved for action, selection and state.",
+      "Compact 14px text with room around it.",
+      "Numbers aligned for comparison; item codes set apart in monospace.",
+      "Details open beside the list, so the list stays in view.",
+      "Light theme only."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Color reports something: an action, a selection, or a state. If removing a color loses no information, the color should not be there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spoken Status Rule",
+        "body": "Stock status always carries its word (In stock, Low, Out) next to its color. In the collapsed sidebar, where there is no room, the red dot keeps the count in text for screen readers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Code Rule",
+        "body": "Item numbers, SKUs and batch numbers are set in mono at 12px. Names, places and quantities never are.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lined-Up Numbers Rule",
+        "body": "Quantities and money use tabular figures, and quantity columns align right.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep Signal Blue (#2563eb) for actions, selection and focus.",
+      "Do pair every stock color with its word: In stock, Low, or Out.",
+      "Do set item numbers, SKUs and batch numbers in 12px mono.",
+      "Do use tabular figures for quantities and money, and right-align quantity columns.",
+      "Do open item details beside the list, using the item panel.",
+      "Do keep page padding at 16px, and 24px from 640px up."
+    ],
+    "donts": [
+      "Don't build a cluttered old ERP: no crowded toolbars, no heavy grid lines, and no table cell text below 12px.",
+      "Don't build a rainbow dashboard: no color used for decoration instead of status or action.",
+      "Don't use green, amber or red outside stock state, success and error messages, destructive actions, counts that need attention, and the history dots.",
+      "Don't copy the purple and indigo tiles from the \"Coming soon\" boxes into finished pages."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "976f6df5c05281635164a16da23ca8c5ba5539121c51a57eab48226cf5b99377"
+  }
+}

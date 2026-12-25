@@ -27,7 +27,7 @@ export default async function SettingsPage() {
     <>
       <TopBar />
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
-        <PageHeader title="Settings" description="I-manage ang account at personal details mo." />
+        <PageHeader title="Settings" description="Manage your account and personal details." />
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
           <div className="space-y-6">

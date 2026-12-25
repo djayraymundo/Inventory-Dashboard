@@ -5,7 +5,7 @@ import { useSession } from "@/lib/session-context";
 
 export default function ProfileCard({ createdAt }: { createdAt: string }) {
   const user = useSession();
-  const memberSince = new Date(createdAt).toLocaleDateString("en-PH", {
+  const memberSince = new Date(createdAt).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",

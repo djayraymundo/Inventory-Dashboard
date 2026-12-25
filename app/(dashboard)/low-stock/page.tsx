@@ -17,7 +17,7 @@ export default function LowStockPage() {
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
         <PageHeader
           title="Low Stock"
-          description={`${lowStockItems.length} items ang nangangailangan ng restock ngayon.`}
+          description={`Items that need restocking now: ${lowStockItems.length}.`}
         />
 
         <section className="overflow-hidden rounded-xl border border-line bg-surface shadow-xs">
@@ -65,7 +65,7 @@ export default function LowStockPage() {
                 {lowStockItems.length === 0 && (
                   <tr>
                     <td colSpan={6} className="px-4 py-16 text-center text-sm text-ink-subtle">
-                      Walang item na kailangang i-restock ngayon.
+                      No items need restocking right now.
                     </td>
                   </tr>
                 )}

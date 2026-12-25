@@ -44,8 +44,8 @@ export default async function UsersPage() {
     console.error("Failed to load users", error);
     loadError =
       error instanceof Error && error.message.includes("SUPABASE_SERVICE_ROLE_KEY")
-        ? "Kulang ang SUPABASE_SERVICE_ROLE_KEY sa .env.local. Idagdag ito at i-restart ang dev server."
-        : "Hindi ma-load ang listahan ng users. Paki-refresh ang page.";
+        ? "SUPABASE_SERVICE_ROLE_KEY is missing from .env.local. Add it and restart the dev server."
+        : "Couldn't load users. Please refresh the page.";
   }
 
   return (
@@ -54,7 +54,7 @@ export default async function UsersPage() {
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
         <PageHeader
           title="Users"
-          description="Gumawa at mag-manage ng mga account na pwedeng mag-login sa system."
+          description="Create and manage the accounts that can sign in to the system."
         />
 
         {loadError ? (

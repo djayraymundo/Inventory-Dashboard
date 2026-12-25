@@ -21,18 +21,18 @@ export async function updateProfile(
   const phone = String(formData.get("phone") ?? "").trim();
   const address = String(formData.get("address") ?? "").trim();
 
-  if (!fullName) return { error: "Hindi pwedeng walang pangalan." };
-  if (fullName.length > 100) return { error: "Masyadong mahaba ang pangalan." };
+  if (!fullName) return { error: "Full name is required." };
+  if (fullName.length > 100) return { error: "Full name is too long." };
   if (phone && !/^[0-9+()\-\s]{7,20}$/.test(phone)) {
-    return { error: "Hindi valid ang contact number." };
+    return { error: "Enter a valid contact number." };
   }
-  if (address.length > 300) return { error: "Masyadong mahaba ang address." };
+  if (address.length > 300) return { error: "Address is too long." };
 
   const supabase = createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Naka-logout ka na. Mag-login ulit." };
+  if (!user) return { error: "Your session has ended. Please sign in again." };
 
   // Users have no RLS update policy on profiles (so they can't change their own role),
   // so write through the service role, limited to these columns and their own row.
@@ -42,12 +42,12 @@ export async function updateProfile(
     .eq("id", user.id);
   if (error) {
     console.error("Failed to update profile", error);
-    return { error: "Hindi na-save ang profile. Subukan ulit." };
+    return { error: "Couldn't save your profile. Please try again." };
   }
 
   // Name shows in the TopBar, which comes from the dashboard layout.
   revalidatePath("/", "layout");
-  return { success: "Na-save na ang profile mo." };
+  return { success: "Profile saved." };
 }
 
 export async function changePassword(
@@ -64,30 +64,30 @@ export async function changePassword(
   if (newPassword.length < MIN_PASSWORD_LENGTH) {
     return { error: `New password must be at least ${MIN_PASSWORD_LENGTH} characters.` };
   }
-  if (newPassword !== confirmPassword) return { error: "Hindi magkapareho ang bagong password." };
+  if (newPassword !== confirmPassword) return { error: "New passwords don't match." };
   if (newPassword === currentPassword) {
-    return { error: "Dapat iba ang bagong password sa kasalukuyan." };
+    return { error: "New password must be different from your current password." };
   }
 
   const supabase = createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user?.email) return { error: "Naka-logout ka na. Mag-login ulit." };
+  if (!user?.email) return { error: "Your session has ended. Please sign in again." };
 
   // Confirm the current password before allowing the change.
   const { error: verifyError } = await supabase.auth.signInWithPassword({
     email: user.email,
     password: currentPassword,
   });
-  if (verifyError) return { error: "Mali ang kasalukuyang password." };
+  if (verifyError) return { error: "Current password is incorrect." };
 
   const { error } = await supabase.auth.updateUser({ password: newPassword });
   if (error) {
-    if (error.code === "weak_password") return { error: "Masyadong mahina ang bagong password." };
+    if (error.code === "weak_password") return { error: "New password is too weak." };
     console.error("Failed to change password", error);
-    return { error: "Hindi napalitan ang password. Subukan ulit." };
+    return { error: "Couldn't change your password. Please try again." };
   }
 
-  return { success: "Napalitan na ang password mo." };
+  return { success: "Password changed." };
 }

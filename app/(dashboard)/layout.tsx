@@ -48,7 +48,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     items = await fetchInventory(supabase);
   } catch (error) {
     console.error("Failed to load inventory", error);
-    loadError = "Hindi ma-load ang inventory mula sa database. Paki-refresh ang page.";
+    loadError = "Couldn't load inventory from the database. Please refresh the page.";
   }
 
   return (

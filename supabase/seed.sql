@@ -3,19 +3,19 @@
 insert into public.inventory_items
   (item_number, name, sku, batch_number, category, location, quantity, unit, min_threshold, supplier, last_updated)
 values
-  ('ITM-1001', 'Wireless Barcode Scanner', 'ELEC-BCS-100', 'BATCH-2024-A1', 'Electronics', 'Warehouse A - Aisle 1', 84, 'pcs', 20, 'TechSource Manila', '2026-09-10'),
+  ('ITM-1001', 'Wireless Barcode Scanner', 'ELEC-BCS-100', 'BATCH-2024-A1', 'Electronics', 'Warehouse A - Aisle 1', 84, 'pcs', 20, 'TechSource Supply', '2026-09-10'),
   ('ITM-1002', 'A4 Copy Paper (Ream)', 'OFF-PPR-210', 'BATCH-2024-B7', 'Office Supplies', 'Warehouse A - Aisle 2', 12, 'reams', 25, 'PaperWorks Trading', '2026-09-12'),
   ('ITM-1003', 'Ergonomic Office Chair', 'FUR-CHR-330', 'BATCH-2024-C3', 'Furniture', 'Warehouse B - Cold Storage', 0, 'pcs', 5, 'OfficeFit Industries', '2026-09-08'),
   ('ITM-1004', 'Corrugated Shipping Boxes (M)', 'PKG-BOX-450', 'BATCH-2024-D9', 'Packaging', 'Warehouse A - Aisle 3', 320, 'pcs', 100, 'BoxPro Packaging', '2026-09-14'),
   ('ITM-1005', 'Stainless Steel Bolts (M8)', 'RAW-BLT-088', 'BATCH-2024-E2', 'Raw Materials', 'Warehouse C', 18, 'kg', 30, 'Metal Alliance Corp', '2026-09-11'),
   ('ITM-1006', 'Bottled Water 500ml (Case)', 'FNB-WTR-500', 'BATCH-2024-F4', 'Food & Beverage', 'Store Front', 56, 'cases', 15, 'AquaPure Distribution', '2026-09-13'),
-  ('ITM-1007', 'USB-C Charging Cable 1m', 'ELEC-CBL-201', 'BATCH-2024-G6', 'Electronics', 'Warehouse A - Aisle 1', 9, 'pcs', 25, 'TechSource Manila', '2026-09-15'),
+  ('ITM-1007', 'USB-C Charging Cable 1m', 'ELEC-CBL-201', 'BATCH-2024-G6', 'Electronics', 'Warehouse A - Aisle 1', 9, 'pcs', 25, 'TechSource Supply', '2026-09-15'),
   ('ITM-1008', 'Whiteboard Markers (Set of 12)', 'OFF-MRK-112', 'BATCH-2024-H8', 'Office Supplies', 'Warehouse A - Aisle 2', 47, 'sets', 10, 'PaperWorks Trading', '2026-09-07'),
   ('ITM-1009', 'Stackable Storage Bin (Large)', 'FUR-BIN-500', 'BATCH-2024-I1', 'Furniture', 'Warehouse B - Cold Storage', 3, 'pcs', 8, 'OfficeFit Industries', '2026-09-09'),
   ('ITM-1010', 'Bubble Wrap Roll 100m', 'PKG-BWR-100', 'BATCH-2024-J5', 'Packaging', 'Warehouse A - Aisle 3', 62, 'rolls', 20, 'BoxPro Packaging', '2026-09-06'),
   ('ITM-1011', 'Aluminum Sheet 2mm', 'RAW-ALU-200', 'BATCH-2024-K7', 'Raw Materials', 'Warehouse C', 0, 'sheets', 10, 'Metal Alliance Corp', '2026-09-04'),
   ('ITM-1012', 'Instant Coffee Sachets (Box)', 'FNB-COF-024', 'BATCH-2024-L9', 'Food & Beverage', 'Store Front', 21, 'boxes', 10, 'AquaPure Distribution', '2026-09-05'),
-  ('ITM-1013', '27-inch LED Monitor', 'ELEC-MON-270', 'BATCH-2024-M2', 'Electronics', 'Warehouse A - Aisle 1', 14, 'pcs', 5, 'TechSource Manila', '2026-09-02'),
+  ('ITM-1013', '27-inch LED Monitor', 'ELEC-MON-270', 'BATCH-2024-M2', 'Electronics', 'Warehouse A - Aisle 1', 14, 'pcs', 5, 'TechSource Supply', '2026-09-02'),
   ('ITM-1014', 'Sticky Notes 3x3 (Pack of 12)', 'OFF-STN-303', 'BATCH-2024-N4', 'Office Supplies', 'Store Front', 6, 'packs', 15, 'PaperWorks Trading', '2026-09-13'),
   ('ITM-1015', 'Adjustable Standing Desk', 'FUR-DSK-620', 'BATCH-2024-O6', 'Furniture', 'Warehouse B - Cold Storage', 27, 'pcs', 6, 'OfficeFit Industries', '2026-08-30'),
   ('ITM-1016', 'Stretch Wrap Film 500mm', 'PKG-SWF-500', 'BATCH-2024-P8', 'Packaging', 'Warehouse A - Aisle 3', 8, 'rolls', 15, 'BoxPro Packaging', '2026-09-15')

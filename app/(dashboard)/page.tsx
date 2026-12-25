@@ -9,7 +9,7 @@ import DetailPanel from "@/components/DetailPanel";
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useInventory } from "@/lib/inventory-context";
 
-const peso = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 export default function DashboardPage() {
   const { items, updateQuantity, updateUnitCost, addNote } = useInventory();
@@ -25,7 +25,7 @@ export default function DashboardPage() {
     { title: "Total SKUs", value: items.length.toLocaleString(), icon: Boxes, note: "Across all locations" },
     { title: "Low stock", value: lowStockCount.toLocaleString(), icon: AlertTriangle, note: "At or below min. threshold" },
     { title: "Out of stock", value: outOfStockCount.toLocaleString(), icon: PackageX, note: "Zero on hand" },
-    { title: "Total inventory value", value: peso.format(totalValue), icon: Wallet, note: "Quantity × unit cost" },
+    { title: "Total inventory value", value: usd.format(totalValue), icon: Wallet, note: "Quantity × unit cost" },
   ];
 
   return (
@@ -34,7 +34,7 @@ export default function DashboardPage() {
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
         <PageHeader
           title="Dashboard"
-          description="Overview ng kalagayan ng imbentaryo sa lahat ng warehouse at store location."
+          description="Overview of inventory status across all warehouses and store locations."
         />
 
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
