@@ -7,7 +7,7 @@ import PageHeader from "@/components/PageHeader";
 import InventoryDataTable from "@/components/InventoryDataTable";
 import DetailPanel from "@/components/DetailPanel";
 import AddItemModal from "@/components/AddItemModal";
-import { NewInventoryItem, useInventory } from "@/lib/inventory-context";
+import { NewInventoryItem, saveErrorMessage, useInventory } from "@/lib/inventory-context";
 
 export default function InventoryPage() {
   const { items, addItem, updateQuantity, updateUnitCost, addNote } = useInventory();
@@ -27,12 +27,12 @@ export default function InventoryPage() {
 
   async function handleAddItem(data: NewInventoryItem) {
     try {
-      const item = await addItem(data);
+      const id = await addItem(data);
       setAddOpen(false);
-      setSelectedItemId(item.id);
+      setSelectedItemId(id);
     } catch (error) {
       console.error("Failed to add item", error);
-      alert("Couldn't save the new item. Please try again.");
+      alert(saveErrorMessage(error, "Couldn't save the new item. Please try again."));
     }
   }
 

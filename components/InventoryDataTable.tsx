@@ -1,29 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  columnFilteringFeature,
-  createColumnHelper,
-  createFilteredRowModel,
-  createPaginatedRowModel,
-  createSortedRowModel,
-  filterFn_equalsString,
-  filterFn_includesString,
-  globalFilteringFeature,
-  rowPaginationFeature,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_basic,
-  sortFn_text,
-  tableFeatures,
-  useTable,
-  type Column,
-  type ColumnFiltersState,
-  type SortingState,
-} from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, PackageSearch, Search } from "lucide-react";
+import { createColumnHelper, useTable, type ColumnFiltersState, type SortingState } from "@tanstack/react-table";
+import { ChevronDown, PackageSearch, Search } from "lucide-react";
 import { InventoryItem } from "@/lib/types";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
@@ -42,46 +23,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import StatusBadge from "./StatusBadge";
-
-const features = tableFeatures({
-  columnFilteringFeature,
-  globalFilteringFeature,
-  rowPaginationFeature,
-  rowSortingFeature,
-  filteredRowModel: createFilteredRowModel(),
-  paginatedRowModel: createPaginatedRowModel(),
-  sortedRowModel: createSortedRowModel(),
-  filterFns: { includesString: filterFn_includesString, equalsString: filterFn_equalsString },
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text, basic: sortFn_basic },
-});
+import { SortHeader, TablePager, features } from "./table-parts";
 
 const col = createColumnHelper<typeof features, InventoryItem>();
 
 const STATUS_ORDER = { "Out of Stock": 0, "Low Stock": 1, "In Stock": 2 };
-
-function SortHeader({
-  label,
-  column,
-  alignEnd,
-}: {
-  label: string;
-  column: Pick<Column<typeof features, InventoryItem>, "getIsSorted" | "getToggleSortingHandler">;
-  alignEnd?: boolean;
-}) {
-  const sorted = column.getIsSorted();
-  const Icon = sorted === "asc" ? ArrowUp : sorted === "desc" ? ArrowDown : ArrowUpDown;
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={column.getToggleSortingHandler()}
-      className={alignEnd ? "-mr-2.5 ml-auto flex" : "-ml-2.5"}
-    >
-      {label}
-      <Icon className={sorted ? "text-foreground" : "text-muted-foreground"} />
-    </Button>
-  );
-}
 
 const columns = col.columns([
   col.accessor("itemNumber", {
@@ -183,7 +129,6 @@ export default function InventoryDataTable({
   const filteredCount = table.getFilteredRowModel().rows.length;
   const { pageIndex } = pagination;
   const rows = table.getRowModel().rows;
-  const firstRow = filteredCount === 0 ? 0 : pageIndex * pageSize + 1;
 
   return (
     <div className="flex flex-col gap-4">
@@ -288,34 +233,12 @@ export default function InventoryDataTable({
         </Table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-        <p aria-live="polite">
-          Showing <span className="font-medium text-foreground">{firstRow}</span>–
-          <span className="font-medium text-foreground">{firstRow ? firstRow + rows.length - 1 : 0}</span> of{" "}
-          <span className="font-medium text-foreground">{filteredCount}</span>
-        </p>
-        <div className="flex items-center gap-2">
-          <span className="tabular-nums">
-            Page {pageIndex + 1} of {Math.max(1, table.getPageCount())}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            Previous
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
-            Next
-          </Button>
-        </div>
-      </div>
+      <TablePager
+        pageIndex={pageIndex}
+        pageSize={pageSize}
+        total={filteredCount}
+        onPageChange={(index) => table.setPageIndex(index)}
+      />
     </div>
   );
 }

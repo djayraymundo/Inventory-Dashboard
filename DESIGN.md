@@ -189,9 +189,9 @@ Each state has a strong color for dots and bars, a wash for badge backgrounds, a
 
 **The Spoken Status Rule.** Stock status always carries its word (In stock, Low, Out) next to its color. In the collapsed sidebar, where there is no room, the red dot keeps the count in text for screen readers.
 
-History dots are the one place with a wider set, because each color names an event type: Received green (#00bc7d), Moved blue (#2b7fff), Adjusted amber (#fe9a00), Restocked purple (#ad46ff), Note slate (#90a1b9). The event name always sits beside the dot.
+History dots are the one place with a wider set, because each color names an event type: Received green (#00bc7d), Moved blue (#2b7fff), Adjusted amber (#fe9a00), Restocked purple (#ad46ff), Note slate (#90a1b9), Stock Out ink (#0f172a), because stock leaving is normal and not a warning. The event name always sits beside the dot.
 
-**Known exception:** the "Coming soon" boxes on Incoming/Outgoing and Reports use purple and indigo icon tiles that carry no meaning. Do not copy them into the finished pages.
+**Known exception:** the "Coming soon" box on Reports uses an indigo icon tile that carries no meaning. Do not copy it into the finished page.
 
 ## Typography
 
@@ -281,7 +281,7 @@ Small, steady pills: 20px high, fully round, 12px text at 500, with a 6px dot, t
 ### Tables
 The main tool on the desk. Rows are split by single lines with no vertical rules.
 - **Inventory table (Dashboard and Inventory):** 40px header in normal case, 8px cell padding, sortable headers, a search field and category filter above, and paging below. Rows open the item panel by click, Enter or Space. The selected row stays filled with Surface Muted.
-- **New list pages, including Incoming/Outgoing:** use the inventory table style (`InventoryDataTable`). Low Stock and Users keep the simple table for now.
+- **New list pages:** use the inventory table style (`InventoryDataTable`, `MovementsTable`), with the sort header and pager from `table-parts`. Low Stock and Users keep the simple table for now.
 - **Simple table (Low Stock and Users):** uppercase 12px header that stays in view, and 12px by 16px cell padding.
 
 ### Navigation
@@ -307,4 +307,4 @@ It slides and fades in from the right over 300ms with a quick start and soft lan
 - **Don't** build a cluttered old ERP: no crowded toolbars, no heavy grid lines, and no table cell text below 12px.
 - **Don't** build a rainbow dashboard: no color used for decoration instead of status or action.
 - **Don't** use green, amber or red outside stock state, success and error messages, destructive actions, counts that need attention, and the history dots.
-- **Don't** copy the purple and indigo tiles from the "Coming soon" boxes into finished pages.
+- **Don't** copy the indigo tile from the "Coming soon" box into finished pages.

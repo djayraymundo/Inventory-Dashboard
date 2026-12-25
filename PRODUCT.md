@@ -29,13 +29,14 @@ A private, single-business inventory system with an auditable per-item history, 
 - Stack: Next.js 14 (app router), Supabase (auth, Postgres, RLS), Tailwind v4, shadcn/Base UI, TanStack Table, Recharts.
 - Item fields: item number (ITM-####, auto), name, SKU, batch number, category, location, quantity, unit, minimum threshold, unit cost, supplier, last updated.
 - Stock status is derived in the app from quantity vs. minimum threshold: In Stock, Low Stock, Out of Stock.
-- Item history event types: Received, Moved, Adjusted, Restocked, Note, each with description, date and user name.
+- Item history event types: Received, Moved, Adjusted, Restocked, Stock Out, Note, each with description, date, user name and account ID. Stock changes also record units moved; entries from before this was added have none.
+- Units measured by weight, volume or length (kg, lb, liters, feet) take up to 3 decimals. Everything else is counted in whole numbers.
+- Dates follow Pacific time (California).
 - Roles: Administrator (is_admin) and Staff. Users edit their own name/phone/address and password from Settings.
 - Live pages: Dashboard (KPIs: total SKUs, low stock, out of stock, total inventory value), Inventory, Low Stock, Users, Settings.
-- Planned, currently a "Coming soon" placeholder: Incoming / Outgoing, where staff record stock received and stock leaving. Each entry updates the item's quantity and its history.
+- Incoming / Outgoing: staff record stock received and stock leaving, for one or more items per entry, with a date and an optional note. Stock out needs a reason (Sold or shipped, Used internally, Damaged or lost, Returned to supplier, Other); Other needs a note. An entry saves completely or not at all, can't take stock below zero, and can't be edited afterward: mistakes are corrected with Update Qty.
 - Planned, currently a "Coming soon" placeholder: Reports, covering inventory value and stock movement.
-- Data gap for both: history stores free-text descriptions with no quantity-moved field, and there is no event type for stock leaving.
-- Undecided: the fields a movement entry captures, and how each report is grouped or filtered.
+- Undecided: how each report is grouped or filtered.
 
 ## Brand Commitments
 

@@ -1,6 +1,6 @@
 export type StockStatus = "In Stock" | "Low Stock" | "Out of Stock";
 
-export type HistoryEventType = "Received" | "Moved" | "Adjusted" | "Restocked" | "Note";
+export type HistoryEventType = "Received" | "Moved" | "Adjusted" | "Restocked" | "Note" | "Stock Out";
 
 export interface HistoryEvent {
   id: string;
@@ -8,6 +8,10 @@ export interface HistoryEvent {
   description: string;
   date: string;
   user: string;
+  createdAt: string;
+  unitsMoved: number | null; // null on notes, cost changes and entries from before this was recorded
+  reason: string | null;
+  note: string | null;
 }
 
 export interface InventoryItem {
