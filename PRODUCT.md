@@ -32,7 +32,10 @@ A private, single-business inventory system with an auditable per-item history, 
 - Item history event types: Received, Moved, Adjusted, Restocked, Note, each with description, date and user name.
 - Roles: Administrator (is_admin) and Staff. Users edit their own name/phone/address and password from Settings.
 - Live pages: Dashboard (KPIs: total SKUs, low stock, out of stock, total inventory value), Inventory, Low Stock, Users, Settings.
-- Undecided: Incoming / Outgoing and Reports are placeholders; their scope is not yet defined.
+- Planned, currently a "Coming soon" placeholder: Incoming / Outgoing, where staff record stock received and stock leaving. Each entry updates the item's quantity and its history.
+- Planned, currently a "Coming soon" placeholder: Reports, covering inventory value and stock movement.
+- Data gap for both: history stores free-text descriptions with no quantity-moved field, and there is no event type for stock leaving.
+- Undecided: the fields a movement entry captures, and how each report is grouped or filtered.
 
 ## Brand Commitments
 
