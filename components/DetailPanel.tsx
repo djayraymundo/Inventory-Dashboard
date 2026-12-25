@@ -11,12 +11,13 @@ import {
   History as HistoryIcon,
 } from "lucide-react";
 import { HistoryEventType, InventoryItem } from "@/lib/types";
+import { quantityError } from "@/lib/units";
 import StatusBadge from "./StatusBadge";
 
 interface DetailPanelProps {
   item: InventoryItem | null;
   onClose: () => void;
-  onUpdateQuantity: (id: string, quantity: number) => void;
+  onUpdateQuantity: (id: string, quantity: number, expected: number) => void;
   onUpdateUnitCost: (id: string, unitCost: number) => void;
   onAddNote: (id: string, note: string) => void;
 }
@@ -27,6 +28,7 @@ const historyDotStyles: Record<HistoryEventType, string> = {
   Adjusted: "bg-amber-500",
   Restocked: "bg-purple-500",
   Note: "bg-slate-400",
+  "Stock Out": "bg-ink",
 };
 
 const inputClass =
@@ -60,6 +62,7 @@ export default function DetailPanel({
 
   const [editingQty, setEditingQty] = useState(false);
   const [qtyInput, setQtyInput] = useState("");
+  const [qtyError, setQtyError] = useState("");
   const [editingCost, setEditingCost] = useState(false);
   const [costInput, setCostInput] = useState("");
   const costId = useId();
@@ -269,24 +272,35 @@ export default function DetailPanel({
                   id={qtyId}
                   type="number"
                   min={0}
+                  step="any"
                   value={qtyInput}
-                  onChange={(e) => setQtyInput(e.target.value)}
+                  onChange={(e) => {
+                    setQtyInput(e.target.value);
+                    setQtyError("");
+                  }}
+                  aria-invalid={!!qtyError}
+                  aria-describedby={qtyError ? `${qtyId}-error` : undefined}
                   className={inputClass}
                 />
                 <button
                   type="button"
                   onClick={() => {
-                    const value = Number(qtyInput);
-                    if (!Number.isNaN(value) && value >= 0) {
-                      onUpdateQuantity(item.id, value);
-                      setEditingQty(false);
-                    }
+                    const error = quantityError(qtyInput, item.unit, "Quantity");
+                    setQtyError(error ?? "");
+                    if (error) return;
+                    onUpdateQuantity(item.id, Number(qtyInput), item.quantity);
+                    setEditingQty(false);
                   }}
                   className={saveButtonClass}
                 >
                   Save
                 </button>
               </div>
+              {qtyError && (
+                <p id={`${qtyId}-error`} role="alert" className="mt-1 text-xs text-red-700">
+                  {qtyError}
+                </p>
+              )}
             </div>
           )}
 
@@ -341,6 +355,7 @@ export default function DetailPanel({
                   />
                   <p className="text-sm font-medium text-ink">{event.type}</p>
                   <p className="text-xs text-ink-muted">{event.description}</p>
+                  {event.note && <p className="text-xs text-ink-muted">Note: {event.note}</p>}
                   <p className="mt-0.5 text-[11px] text-ink-subtle">
                     {event.date} • {event.user}
                   </p>
@@ -355,6 +370,8 @@ export default function DetailPanel({
             type="button"
             onClick={() => {
               setEditingQty((prev) => !prev);
+              setQtyInput(String(item.quantity));
+              setQtyError("");
               setAddingNote(false);
             }}
             aria-expanded={editingQty}

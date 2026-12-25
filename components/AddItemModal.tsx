@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { NewInventoryItem } from "@/lib/inventory-context";
+import { quantityError } from "@/lib/units";
 import Modal, { ModalBody, ModalFooter, modalButton, modalField } from "./Modal";
 
 interface AddItemModalProps {
@@ -72,12 +73,11 @@ export default function AddItemModal({
       setError("Please fill in all required fields.");
       return;
     }
-    if (form.quantity === "" || !Number.isInteger(quantity) || quantity < 0) {
-      setError("Quantity must be a whole number of 0 or more.");
-      return;
-    }
-    if (form.minThreshold === "" || !Number.isInteger(minThreshold) || minThreshold < 0) {
-      setError("Min. threshold must be a whole number of 0 or more.");
+    const badQuantity =
+      quantityError(form.quantity, form.unit, "Quantity") ??
+      quantityError(form.minThreshold, form.unit, "Min. threshold");
+    if (badQuantity) {
+      setError(badQuantity);
       return;
     }
     if (form.unitCost === "" || !Number.isFinite(unitCost) || unitCost < 0) {
@@ -160,6 +160,7 @@ export default function AddItemModal({
             <input
               type="number"
               min={0}
+              step="any"
               value={form.quantity}
               onChange={(e) => update("quantity", e.target.value)}
               className={fieldClass}
@@ -169,7 +170,7 @@ export default function AddItemModal({
             <input
               value={form.unit}
               onChange={(e) => update("unit", e.target.value)}
-              placeholder="pcs, boxes, reams…"
+              placeholder="pcs, boxes, kg…"
               className={fieldClass}
             />
           </Field>
@@ -177,6 +178,7 @@ export default function AddItemModal({
             <input
               type="number"
               min={0}
+              step="any"
               value={form.minThreshold}
               onChange={(e) => update("minThreshold", e.target.value)}
               className={fieldClass}

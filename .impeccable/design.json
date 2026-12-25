@@ -530,12 +530,12 @@
       "Don't build a cluttered old ERP: no crowded toolbars, no heavy grid lines, and no table cell text below 12px.",
       "Don't build a rainbow dashboard: no color used for decoration instead of status or action.",
       "Don't use green, amber or red outside stock state, success and error messages, destructive actions, counts that need attention, and the history dots.",
-      "Don't copy the purple and indigo tiles from the \"Coming soon\" boxes into finished pages."
+      "Don't copy the indigo tile from the \"Coming soon\" box into finished pages."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "976f6df5c05281635164a16da23ca8c5ba5539121c51a57eab48226cf5b99377"
+    "digest": "4f5e9b16cfad9d746322ba0bb8f4164e2b6b556ed649e68dd23c710f8c94ac9e"
   }
 }

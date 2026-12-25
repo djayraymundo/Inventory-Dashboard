@@ -15,6 +15,9 @@ export interface HistoryRow {
   date: string;
   user_name: string;
   created_at: string;
+  units_moved: number | null;
+  reason: string | null;
+  note: string | null;
 }
 
 export interface ItemRow {
@@ -34,7 +37,8 @@ export interface ItemRow {
   item_history?: HistoryRow[];
 }
 
-export const ITEM_SELECT = "*, item_history(id, type, description, date, user_name, created_at)";
+export const HISTORY_SELECT = "id, type, description, date, user_name, created_at, units_moved, reason, note";
+export const ITEM_SELECT = `*, item_history(${HISTORY_SELECT})`;
 
 export function toHistoryEvent(row: HistoryRow): HistoryEvent {
   return {
@@ -43,6 +47,10 @@ export function toHistoryEvent(row: HistoryRow): HistoryEvent {
     description: row.description,
     date: row.date,
     user: row.user_name,
+    createdAt: row.created_at,
+    unitsMoved: row.units_moved === null ? null : Number(row.units_moved),
+    reason: row.reason,
+    note: row.note,
   };
 }
 
@@ -59,11 +67,11 @@ export function toInventoryItem(row: ItemRow): InventoryItem {
     batchNumber: row.batch_number,
     category: row.category,
     location: row.location,
-    quantity: row.quantity,
+    quantity: Number(row.quantity),
     unit: row.unit,
-    minThreshold: row.min_threshold,
+    minThreshold: Number(row.min_threshold),
     unitCost: Number(row.unit_cost ?? 0), // 0 until migration 004 is applied
-    status: computeStatus(row.quantity, row.min_threshold),
+    status: computeStatus(Number(row.quantity), Number(row.min_threshold)),
     supplier: row.supplier,
     lastUpdated: row.last_updated,
     history,
