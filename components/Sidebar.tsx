@@ -84,7 +84,7 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
       <aside
         ref={panelRef}
         {...(open ? { role: "dialog", "aria-modal": true, "aria-label": "Navigation" } : {})}
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-900 transition-[transform,visibility,width] duration-200 motion-reduce:transition-none lg:visible lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-sidebar transition-[transform,visibility,width] duration-200 motion-reduce:transition-none lg:visible lg:translate-x-0 ${
           collapsed ? "lg:w-16" : ""
         } ${
           open ? "visible translate-x-0 shadow-2xl" : "invisible -translate-x-full"
@@ -92,19 +92,19 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
       >
         <div className={`flex items-center justify-between gap-2 px-5 py-5 ${collapsed ? "lg:px-3.5" : ""}`}>
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand shadow-xs shadow-brand/40">
-              <Warehouse className="h-5 w-5 text-white" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center">
+              <Warehouse className="h-6 w-6 text-white" />
             </div>
             <div className={`whitespace-nowrap ${hideLabel}`}>
               <p className="text-sm font-semibold text-white">StockPilot</p>
-              <p className="text-xs text-slate-400">Inventory System</p>
+              <p className="text-xs text-sidebar-foreground">Inventory System</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close navigation"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+            className="rounded-lg p-1.5 text-sidebar-foreground hover:bg-sidebar-accent hover:text-white focus-visible:outline-2 focus-visible:outline-sidebar-ring lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
@@ -116,7 +116,7 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
             if (visibleItems.length === 0) return null;
             return (
               <div key={group.label}>
-                <p className={`mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 ${hideLabel}`}>
+                <p className={`mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground ${hideLabel}`}>
                   {group.label}
                 </p>
                 <ul className="space-y-0.5">
@@ -131,23 +131,23 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
                           href={item.href}
                           aria-current={isActive ? "page" : undefined}
                           title={collapsed ? item.name : undefined}
-                          className={`relative flex items-center justify-between whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                          className={`relative flex items-center justify-between whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring ${
                             isActive
-                              ? "bg-white/10 text-white"
-                              : "text-slate-300 hover:bg-white/5 hover:text-white"
+                              ? "bg-white text-brand-strong"
+                              : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-white"
                           }`}
                         >
                           <span className="flex items-center gap-3">
-                            <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-blue-400" : ""}`} />
+                            <Icon className={"h-4 w-4 shrink-0"} />
                             <span className={hideLabel}>{item.name}</span>
                           </span>
                           {!!badge && (
-                            <span className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[11px] font-semibold text-white ${hideLabel}`}>
+                            <span className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold ${isActive ? "bg-red-600 text-white" : "bg-white text-red-700"} ${hideLabel}`}>
                               {badge}
                             </span>
                           )}
                           {!!badge && collapsed && (
-                            <span aria-hidden="true" className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-red-500 lg:block" />
+                            <span aria-hidden="true" className="absolute right-1.5 top-1.5 hidden h-2 w-2 rounded-full bg-red-500 ring-2 ring-white lg:block" />
                           )}
                         </Link>
                       </li>
@@ -159,13 +159,13 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
           })}
         </nav>
 
-        <div className="border-t border-white/10 px-3 py-3">
+        <div className="border-t border-sidebar-border px-3 py-3">
           <button
             type="button"
             onClick={onToggleCollapse}
             aria-expanded={!collapsed}
             title={collapsed ? "Expand sidebar" : undefined}
-            className="hidden w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white lg:flex"
+            className="hidden w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-2 focus-visible:outline-sidebar-ring lg:flex"
           >
             {collapsed ? <PanelLeftOpen className="h-4 w-4 shrink-0" /> : <PanelLeftClose className="h-4 w-4 shrink-0" />}
             <span className={hideLabel}>{collapsed ? "Expand sidebar" : "Collapse sidebar"}</span>
@@ -174,13 +174,13 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
             <button
               type="submit"
               title={collapsed ? "Sign out" : undefined}
-              className="flex w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+              className="flex w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-2 focus-visible:outline-sidebar-ring"
             >
               <LogOut className="h-4 w-4 shrink-0" />
               <span className={hideLabel}>Sign out</span>
             </button>
           </form>
-          <p className={`whitespace-nowrap px-3 pt-2 text-xs text-slate-400 ${collapsed ? "lg:hidden" : ""}`}>v1.0.0</p>
+          <p className={`whitespace-nowrap px-3 pt-2 text-xs text-sidebar-foreground ${collapsed ? "lg:hidden" : ""}`}>v1.0.0</p>
         </div>
       </aside>
     </>

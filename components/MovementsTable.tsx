@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { createColumnHelper, useTable, type SortingState } from "@tanstack/react-table";
-import { ArrowLeftRight, ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { HistoryEvent, InventoryItem } from "@/lib/types";
+import { formatQuantity } from "@/lib/units";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -14,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import EmptyState from "./EmptyState";
 import { SortHeader, TablePager, features } from "./table-parts";
 
 type MovementRow = HistoryEvent & { item: InventoryItem };
@@ -50,7 +52,7 @@ const columns = col.columns([
         ) : (
           <>
             {original.unitsMoved > 0 && "+"}
-            {original.unitsMoved} <span className="text-muted-foreground">{original.item.unit}</span>
+            {formatQuantity(original.unitsMoved)} <span className="text-muted-foreground">{original.item.unit}</span>
           </>
         )}
       </div>
@@ -152,7 +154,7 @@ export default function MovementsTable({ items }: { items: InventoryItem[] }) {
         </DropdownMenu>
       </div>
 
-      <div className="overflow-hidden rounded-lg border bg-card">
+      <div className="@container overflow-hidden rounded-lg border bg-card">
         <Table>
           <TableHeader className="bg-muted/60">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -183,16 +185,23 @@ export default function MovementsTable({ items }: { items: InventoryItem[] }) {
             ))}
             {rows.length === 0 && (
               <TableRow>
-                <TableCell colSpan={columns.length} className="py-16 text-center">
-                  <ArrowLeftRight className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
-                  <p className="mt-3 text-sm font-medium">
-                    {filtering ? "No movements match your filters" : "No movements yet"}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {filtering
-                      ? "Try showing all movements or changing your search."
-                      : "Stock you receive or take out will be listed here."}
-                  </p>
+                <TableCell colSpan={columns.length} className="p-0">
+                  {/* As wide as the visible part of the table, so phones show it without sideways scrolling. */}
+                  <div className="sticky left-0 w-[100cqw]">
+                    {filtering ? (
+                      <EmptyState
+                        drawing="bin"
+                        title="No movements match your filters"
+                        note="Try showing all movements or changing your search."
+                      />
+                    ) : (
+                      <EmptyState
+                        drawing="pallet"
+                        title="No movements yet"
+                        note="Stock you receive or take out will be listed here."
+                      />
+                    )}
+                  </div>
                 </TableCell>
               </TableRow>
             )}

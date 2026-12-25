@@ -18,6 +18,11 @@ export function round3(value: number) {
   return Math.round(value * 1000) / 1000;
 }
 
+// For display only, such as 12,345.678. Input fields keep the plain number.
+export function formatQuantity(value: number) {
+  return value.toLocaleString("en-US", { maximumFractionDigits: 3 });
+}
+
 // Returns what is wrong with a typed quantity, or null if it can be saved.
 export function quantityError(text: string, unit: string, label: string): string | null {
   const value = Number(text);

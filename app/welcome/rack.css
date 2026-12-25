@@ -1,4 +1,4 @@
-/* The warehouse rack, shared by /welcome and /login. */
+/* The warehouse rack, shared by /welcome, /login and the empty states in the app. */
 .rack {
   --blue: #1d4ed8;
   --ink: #fff;
@@ -16,6 +16,19 @@
   fill: var(--fill);
   stroke: var(--ink);
   stroke-width: 1.7;
+}
+.sketch {
+  --ink: #1e3a8a;
+  --fill: #fff;
+}
+.sketch path {
+  vector-effect: non-scaling-stroke;
+}
+.rack.sketch .solid {
+  stroke-width: 1.25;
+}
+.rack.sketch .detail {
+  stroke-width: 0.7;
 }
 .rack .thin {
   stroke-width: 1.1;

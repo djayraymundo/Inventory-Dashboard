@@ -160,13 +160,13 @@ const H = 440;
 const MID = 244;
 const SHELVES = [30, 162, 326];
 
-function Post({ x, y }: { x: number; y: number }) {
+function Post({ x, y, plain }: { x: number; y: number; plain?: boolean }) {
   const slots = [];
   for (let z = 16; z < H - 6; z += 13) slots.push(line([x + 3.5, y + 11, z], [x + 7.5, y + 11, z]) + line([x + 11, y + 3.5, z], [x + 11, y + 7.5, z]));
   return (
     <>
       <Solid d={box(x - 3, y - 3, 0, 17, 17, 4) + box(x, y, 4, 11, 11, H - 4)} />
-      <Detail d={slots.join("")} />
+      {!plain && <Detail d={slots.join("")} />}
     </>
   );
 }
@@ -220,6 +220,29 @@ function Tag({ no, to, tag, moved = [0, 0] }: { no: number; to: Point; tag: [num
         </g>
       </g>
     </a>
+  );
+}
+
+function Pallet() {
+  return (
+    <>
+      {[0, 78, 156].map((y) => (
+        <Solid key={y} d={box(-290, 190 + y, 0, 190, 18, 5)} />
+      ))}
+      {[0, 78, 156].flatMap((y) => [0, 82, 164].map((x) => <Solid key={`${x}-${y}`} d={box(-290 + x, 190 + y, 5, 26, 18, 14)} />))}
+      {[0, 30, 60, 90, 120, 150].map((y) => (
+        <Solid key={y} d={box(-290, 190 + y, 19, 190, 24, 6)} />
+      ))}
+      <Carton x={-286} y={194} z={25} w={88} d={80} h={62} plain />
+      <Carton x={-194} y={194} z={25} w={88} d={80} h={62} plain />
+      <Carton x={-286} y={278} z={25} w={88} d={80} h={62} />
+      <Carton x={-194} y={278} z={25} w={88} d={80} h={62} />
+      <Carton x={-286} y={194} z={87} w={88} d={80} h={62} plain />
+      <Carton x={-194} y={194} z={87} w={88} d={80} h={62} plain />
+      <Carton x={-286} y={278} z={87} w={88} d={80} h={62} />
+      <Carton x={-194} y={278} z={87} w={88} d={80} h={62} />
+      <Carton x={-262} y={214} z={149} w={112} d={98} h={54} />
+    </>
   );
 }
 
@@ -346,22 +369,7 @@ export default function RackDrawing({ tags = true }: { tags?: boolean }) {
       <g className="floor" style={floor(PALLET)}>
         <g className="rise" style={{ "--i": 6 } as React.CSSProperties}>
           <Part no={4}>
-            {[0, 78, 156].map((y) => (
-              <Solid key={y} d={box(-290, 190 + y, 0, 190, 18, 5)} />
-            ))}
-            {[0, 78, 156].flatMap((y) => [0, 82, 164].map((x) => <Solid key={`${x}-${y}`} d={box(-290 + x, 190 + y, 5, 26, 18, 14)} />))}
-            {[0, 30, 60, 90, 120, 150].map((y) => (
-              <Solid key={y} d={box(-290, 190 + y, 19, 190, 24, 6)} />
-            ))}
-            <Carton x={-286} y={194} z={25} w={88} d={80} h={62} plain />
-            <Carton x={-194} y={194} z={25} w={88} d={80} h={62} plain />
-            <Carton x={-286} y={278} z={25} w={88} d={80} h={62} />
-            <Carton x={-194} y={278} z={25} w={88} d={80} h={62} />
-            <Carton x={-286} y={194} z={87} w={88} d={80} h={62} plain />
-            <Carton x={-194} y={194} z={87} w={88} d={80} h={62} plain />
-            <Carton x={-286} y={278} z={87} w={88} d={80} h={62} />
-            <Carton x={-194} y={278} z={87} w={88} d={80} h={62} />
-            <Carton x={-262} y={214} z={149} w={112} d={98} h={54} />
+            <Pallet />
           </Part>
         </g>
       </g>
@@ -418,6 +426,39 @@ export default function RackDrawing({ tags = true }: { tags?: boolean }) {
           </g>
         </>
       )}
+    </svg>
+  );
+}
+
+const SKETCHES = {
+  bin: { viewBox: "-128 -96 256 242", className: "h-24", art: <Bin x={0} y={0} z={0} w={142} d={142} h={92} code="" /> },
+  pallet: { viewBox: "247 -231 323 367", className: "h-28", art: <Pallet /> },
+  rack: {
+    viewBox: "-440 -446 586 782",
+    className: "h-44",
+    art: (
+      <>
+        <Post x={0} y={0} plain />
+        <Post x={MID} y={0} plain />
+        <Post x={W - 11} y={0} plain />
+        {SHELVES.map((z) => (
+          <Shelf key={z} z={z} />
+        ))}
+        <Post x={0} y={D - 5} plain />
+        <Post x={MID} y={D - 5} plain />
+        <Solid d={brace(8, 144, D, 144) + brace(8, 340, D, 424) + brace(8, 428, D, 428)} />
+        <Post x={W - 11} y={D - 5} plain />
+      </>
+    ),
+  },
+};
+
+// One small part of the drawing, in blue on white, for empty places in the signed-in app.
+export function RackSketch({ part }: { part: keyof typeof SKETCHES }) {
+  const { viewBox, className, art } = SKETCHES[part];
+  return (
+    <svg className={`rack sketch ${className}`} viewBox={viewBox} aria-hidden="true">
+      {art}
     </svg>
   );
 }

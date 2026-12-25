@@ -52,16 +52,16 @@
       "desk-frame": {
         "role": "neutral",
         "displayName": "Desk Frame",
-        "canonical": "#0f172b",
+        "canonical": "#1e3a8a",
         "tonalRamp": [
-          "#080b12",
-          "#1e2432",
-          "#384259",
-          "#58637c",
-          "#7b86a0",
-          "#9fabc6",
-          "#cad1e0",
-          "#eceef4"
+          "#020b2b",
+          "#0c2262",
+          "#1e3a8a",
+          "#3b59b0",
+          "#6482d2",
+          "#93aceb",
+          "#c2d1f8",
+          "#e9effd"
         ]
       },
       "canvas": {
@@ -303,6 +303,11 @@
           "#febfb6",
           "#fee9e5"
         ]
+      },
+      "card-rule": {
+        "role": "neutral",
+        "displayName": "Card Rule",
+        "canonical": "#a9bdf3"
       }
     },
     "typographyMeta": {
@@ -333,6 +338,10 @@
       "code": {
         "displayName": "Code",
         "purpose": "Item numbers, SKUs and batch numbers."
+      },
+      "balance": {
+        "displayName": "Balance",
+        "purpose": "The current quantity in the item panel."
       }
     },
     "shadows": [
@@ -452,15 +461,15 @@
       "refersTo": "kpi-card",
       "description": "One headline number on the dashboard.",
       "html": "<div class=\"ds-kpi\"><div class=\"ds-kpi-name\">Total SKUs</div><div class=\"ds-kpi-value\">16</div><div class=\"ds-kpi-note\">Across all locations</div></div>",
-      "css": ".ds-kpi { font-family: Geist, ui-sans-serif, system-ui, sans-serif; padding: 16px; border-radius: 14px; background: #fff; color: #0f172a; box-shadow: 0 0 0 1px rgb(15 23 42 / 0.1); } .ds-kpi-name { font-size: 14px; line-height: 20px; color: #64748b; } .ds-kpi-value { margin: 4px 0; font-size: 30px; line-height: 1.375; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-kpi-note { font-size: 12px; line-height: 16px; color: #64748b; }"
+      "css": ".ds-kpi { font-family: Geist, ui-sans-serif, system-ui, sans-serif; padding: 16px; border-radius: 14px; background: #fff; color: #0f172a; box-shadow: 0 0 0 1px rgb(15 23 42 / 0.1); } .ds-kpi-name { font-size: 14px; line-height: 20px; color: #64748b; } .ds-kpi-value { margin: 4px 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 36px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-kpi-note { font-size: 12px; line-height: 16px; color: #64748b; }"
     },
     {
       "name": "Sidebar Item",
       "kind": "nav",
       "refersTo": "sidebar",
-      "description": "Navigation links on the dark frame; the first is the current page.",
+      "description": "Navigation links on the deep blue frame; the first is the current page.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-active\" href=\"#\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg>Dashboard</a><a class=\"ds-nav-item\" href=\"#\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7l9-4 9 4v10l-9 4-9-4z\"/><path d=\"M3 7l9 4 9-4M12 11v10\"/></svg>Inventory</a></nav>",
-      "css": ".ds-nav { font-family: Geist, ui-sans-serif, system-ui, sans-serif; padding: 8px 12px; background: #0f172b; } .ds-nav-item { display: flex; align-items: center; gap: 12px; margin-bottom: 2px; padding: 8px 12px; border-radius: 10px; color: #cad5e2; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-nav-item:hover { background: rgb(255 255 255 / 0.05); color: #fff; } .ds-nav-item:active, .ds-nav-active, .ds-nav-active:hover { background: rgb(255 255 255 / 0.1); color: #fff; } .ds-nav-active .ds-nav-icon { color: #50a2ff; } .ds-nav-item:focus-visible { outline: 2px solid #50a2ff; }"
+      "css": ".ds-nav { font-family: Geist, ui-sans-serif, system-ui, sans-serif; padding: 8px 12px; background: #1e3a8a; } .ds-nav-item { display: flex; align-items: center; gap: 12px; margin-bottom: 2px; padding: 8px 12px; border-radius: 10px; color: #dbeafe; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-nav-item:hover { background: rgb(255 255 255 / 0.14); color: #fff; } .ds-nav-item:active, .ds-nav-active, .ds-nav-active:hover { background: #fff; color: #1d4ed8; } .ds-nav-item:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
     },
     {
       "name": "Stock Bar",
@@ -472,15 +481,15 @@
   ],
   "narrative": {
     "northStar": "The Control Desk",
-    "overview": "StockPilot looks like a calm operator's console. A dark navigation frame holds the edge of the screen and stays put, while the work happens on a light, open desk beside it. The frame says where you are; the desk shows what you have.\n\nThe desk is quiet so signals can be seen. Most of the screen is white, pale slate and thin lines. Blue marks what you can act on or have selected, and green, amber and red report the state of stock. A low item should catch the eye without anyone hunting for it.\n\nIt rejects two things. It is not a cluttered old ERP, with tiny text, crowded toolbars and heavy grids. It is not a rainbow dashboard, where color is decoration and stops meaning anything.",
+    "overview": "StockPilot looks like a calm operator's console. A deep blue navigation frame holds the edge of the screen and stays put, while the work happens on a light, open desk beside it. The frame says where you are; the desk shows what you have.\n\nThe desk is quiet so signals can be seen. Most of the screen is white, pale slate and thin lines. Blue marks what you can act on or have selected, and green, amber and red report the state of stock. A low item should catch the eye without anyone hunting for it.\n\nIt rejects two things. It is not a cluttered old ERP, with tiny text, crowded toolbars and heavy grids. It is not a rainbow dashboard, where color is decoration and stops meaning anything.",
     "keyCharacteristics": [
-      "Dark fixed frame, light work area.",
+      "Deep blue fixed frame, light work area.",
       "Color reserved for action, selection and state.",
       "Compact 14px text with room around it.",
       "Numbers aligned for comparison; item codes set apart in monospace.",
       "Details open beside the list, so the list stays in view.",
       "Light theme only.",
-      "The public page (/welcome) and sign-in page (/login) have their own look, described in Front Door in DESIGN.md. It does not apply inside the app."
+      "The public page (/welcome) and sign-in page (/login) have their own look, described in Front Door in DESIGN.md. The app takes only what is listed there under What the app borrows."
     ],
     "rules": [
       {
@@ -516,8 +525,8 @@
       "Don't build a cluttered old ERP: no crowded toolbars, no heavy grid lines, and no table cell text below 12px.",
       "Don't build a rainbow dashboard: no color used for decoration instead of status or action.",
       "Don't use green, amber or red outside stock state, success and error messages, destructive actions, counts that need attention, and the history dots.",
-      "Don't bring the Front Door look (Barlow Condensed, blue fields, the rack drawing) into the signed-in app.",
-      "Don't copy the indigo tile from the \"Coming soon\" box into finished pages."
+      "Don't bring more of the Front Door look into the signed-in app than What the app borrows lists.",
+      "Don't make text smaller or show fewer rows for the sake of style."
     ]
   },
   "designMdFingerprint": {

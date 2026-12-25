@@ -19,6 +19,7 @@
   --brand: 37 99 235; /* blue-600 */
   --brand-strong: 29 78 216; /* blue-700: hover */
   --brand-soft: 239 246 255; /* blue-50: tinted backgrounds */
+  --rule: 169 189 243; /* ruled lines in the item panel, as on the stock card */
 
   /* shadcn tokens, aligned with the app palette above. */
   --background: rgb(var(--canvas));
@@ -45,14 +46,14 @@
   --chart-4: oklch(0.577 0.245 27.325);
   --chart-5: oklch(0.627 0.265 303.9);
   --radius: 0.625rem;
-  --sidebar: rgb(var(--surface));
-  --sidebar-foreground: rgb(var(--ink));
+  --sidebar: #1e3a8a; /* a deeper, calmer step of the /login blue */
+  --sidebar-foreground: #dbeafe; /* blue-100: 8.5:1 on the sidebar */
   --sidebar-primary: rgb(var(--brand));
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: rgb(var(--surface-muted));
-  --sidebar-accent-foreground: rgb(var(--ink));
-  --sidebar-border: rgb(var(--line));
-  --sidebar-ring: rgb(var(--brand) / 0.5);
+  --sidebar-accent: rgb(255 255 255 / 0.14); /* hover */
+  --sidebar-accent-foreground: #fff;
+  --sidebar-border: rgb(255 255 255 / 0.25);
+  --sidebar-ring: #fff;
 
   accent-color: rgb(var(--brand));
 }
@@ -71,9 +72,11 @@
   --color-brand: rgb(var(--brand));
   --color-brand-strong: rgb(var(--brand-strong));
   --color-brand-soft: rgb(var(--brand-soft));
+  --color-rule: rgb(var(--rule));
 }
 
 @theme inline {
+  --font-sign: var(--font-sign), "Arial Narrow", sans-serif; /* page titles, dashboard figures and the item panel balance only */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

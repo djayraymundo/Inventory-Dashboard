@@ -2,8 +2,10 @@
 
 import TopBar from "@/components/TopBar";
 import PageHeader from "@/components/PageHeader";
+import EmptyState from "@/components/EmptyState";
 import StatusBadge from "@/components/StatusBadge";
 import { useInventory } from "@/lib/inventory-context";
+import { formatQuantity } from "@/lib/units";
 
 export default function LowStockPage() {
   const { items } = useInventory();
@@ -49,13 +51,13 @@ export default function LowStockPage() {
                       {item.location}
                     </td>
                     <td data-label="Quantity" className="border-b border-line px-4 py-3 text-right tabular-nums text-ink">
-                      {item.quantity} <span className="text-ink-subtle">{item.unit}</span>
+                      {formatQuantity(item.quantity)} <span className="text-ink-subtle">{item.unit}</span>
                     </td>
                     <td
                       data-label="Min. Threshold"
                       className="border-b border-line px-4 py-3 text-right tabular-nums text-ink-muted"
                     >
-                      {item.minThreshold} {item.unit}
+                      {formatQuantity(item.minThreshold)} {item.unit}
                     </td>
                     <td data-label="Status" className="border-b border-line px-4 py-3">
                       <StatusBadge status={item.status} />
@@ -64,8 +66,8 @@ export default function LowStockPage() {
                 ))}
                 {lowStockItems.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-16 text-center text-sm text-ink-subtle">
-                      No items need restocking right now.
+                    <td colSpan={6} className="cell-name">
+                      <EmptyState drawing="pallet" title="No items need restocking right now." />
                     </td>
                   </tr>
                 )}

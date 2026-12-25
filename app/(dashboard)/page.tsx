@@ -42,7 +42,7 @@ export default function DashboardPage() {
             <Card key={title}>
               <CardHeader>
                 <CardDescription>{title}</CardDescription>
-                <CardTitle className="text-2xl font-semibold tabular-nums sm:text-3xl">{value}</CardTitle>
+                <CardTitle className="font-sign text-[1.75rem]/8 font-bold tabular-nums sm:text-4xl/9">{value}</CardTitle>
                 <CardAction>
                   <Icon className="size-5 text-muted-foreground" aria-hidden="true" />
                 </CardAction>
