@@ -64,21 +64,6 @@
           "#eceef4"
         ]
       },
-      "desk-night": {
-        "role": "neutral",
-        "displayName": "Desk Night",
-        "canonical": "#020618",
-        "tonalRamp": [
-          "#080b12",
-          "#1d2432",
-          "#374259",
-          "#57637c",
-          "#7a86a1",
-          "#9eabc6",
-          "#cad1e1",
-          "#eceef4"
-        ]
-      },
       "canvas": {
         "role": "neutral",
         "displayName": "Canvas",
@@ -369,7 +354,7 @@
       {
         "name": "overlay",
         "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
-        "purpose": "item panel, dialogs, the mobile navigation drawer, and the login card."
+        "purpose": "item panel, dialogs, and the mobile navigation drawer."
       }
     ],
     "motion": [
@@ -494,7 +479,8 @@
       "Compact 14px text with room around it.",
       "Numbers aligned for comparison; item codes set apart in monospace.",
       "Details open beside the list, so the list stays in view.",
-      "Light theme only."
+      "Light theme only.",
+      "The public page (/welcome) and sign-in page (/login) have their own look, described in Front Door in DESIGN.md. It does not apply inside the app."
     ],
     "rules": [
       {
@@ -530,12 +516,13 @@
       "Don't build a cluttered old ERP: no crowded toolbars, no heavy grid lines, and no table cell text below 12px.",
       "Don't build a rainbow dashboard: no color used for decoration instead of status or action.",
       "Don't use green, amber or red outside stock state, success and error messages, destructive actions, counts that need attention, and the history dots.",
+      "Don't bring the Front Door look (Barlow Condensed, blue fields, the rack drawing) into the signed-in app.",
       "Don't copy the indigo tile from the \"Coming soon\" box into finished pages."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "4f5e9b16cfad9d746322ba0bb8f4164e2b6b556ed649e68dd23c710f8c94ac9e"
+    "digest": "b82542697d1590594a3d1fb639a1717254ba655bd330fcd3ccb4223e310a49d8"
   }
 }

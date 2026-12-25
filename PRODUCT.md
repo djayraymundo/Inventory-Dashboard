@@ -20,7 +20,7 @@ A private, single-business inventory system with an auditable per-item history, 
 
 ## Operating Context
 
-- Sign-in required for every page; public sign-up is disabled and only admins create accounts (first account becomes Administrator).
+- Sign-in required for every page except the public landing page at `/welcome` and the sign-in page itself. Signed-out visitors to any other address go to `/login`. Public sign-up is disabled and only admins create accounts (first account becomes Administrator).
 - Items live in named locations (e.g. "Warehouse A - Aisle 1", "Warehouse B - Cold Storage", "Store Front") across mixed categories (electronics, office supplies, furniture, packaging, raw materials, food & beverage).
 - Currency is US dollar (USD, `en-US` formatting for money and dates).
 
@@ -35,6 +35,8 @@ A private, single-business inventory system with an auditable per-item history, 
 - Roles: Administrator (is_admin) and Staff. Users edit their own name/phone/address and password from Settings.
 - Live pages: Dashboard (KPIs: total SKUs, low stock, out of stock, total inventory value), Inventory, Low Stock, Users, Settings.
 - Incoming / Outgoing: staff record stock received and stock leaving, for one or more items per entry, with a date and an optional note. Stock out needs a reason (Sold or shipped, Used internally, Damaged or lost, Returned to supplier, Other); Other needs a note. An entry saves completely or not at all, can't take stock below zero, and can't be edited afterward: mistakes are corrected with Update Qty.
+- Landing page (`/welcome`): for US small business owners; the main action is "Request a demo", with a quiet "Log in" link. It shows sample data only, never reads the inventory database, and is hidden from search engines for now.
+- Unfinished: the demo form on `/welcome` is design only. It checks the fields, then says "Demo requests aren't open yet." Nothing is sent or stored. Still to do: email delivery and spam protection. Requests must not be stored in the client's Supabase.
 - Planned, currently a "Coming soon" placeholder: Reports, covering inventory value and stock movement.
 - Undecided: how each report is grouped or filtered.
 

@@ -1,0 +1,94 @@
+/* The warehouse rack, shared by /welcome and /login. */
+.rack {
+  --blue: #1d4ed8;
+  --ink: #fff;
+  --fill: var(--blue);
+  display: block;
+  overflow: visible;
+  max-width: none;
+}
+.rack path,
+.rack circle {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rack .solid {
+  fill: var(--fill);
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.rack .thin {
+  stroke-width: 1.1;
+}
+.rack .detail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.95;
+}
+.rack .solid,
+.rack .detail,
+.rack .code {
+  transition: fill 180ms, stroke 180ms;
+}
+.rack .code {
+  fill: var(--ink);
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 600;
+}
+.rack .leader {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.rack .leader-end,
+.rack .tag-card {
+  fill: #fff;
+}
+.rack .tag-card {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.rack .tag-hole {
+  fill: var(--blue);
+}
+.rack .tag-hit {
+  fill: transparent;
+}
+.rack .tag-number {
+  fill: var(--blue);
+  font-family: var(--font-sign), "Arial Narrow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+.rack .tag {
+  cursor: pointer;
+  outline: none;
+}
+.rack .tag:focus-visible .tag-hit {
+  stroke: #fff;
+  stroke-width: 3;
+}
+.rack .minimum {
+  fill: none;
+  stroke-dasharray: 7 5;
+}
+.rack .floor {
+  transform: var(--wide);
+}
+.rack .tags-tall {
+  display: none;
+}
+@media (width < 48rem) {
+  .rack .floor {
+    transform: var(--tall);
+  }
+  .rack .tags-wide {
+    display: none;
+  }
+  .rack .tags-tall {
+    display: inline;
+  }
+  .rack .tag-face {
+    transform: scale(1.1);
+  }
+}

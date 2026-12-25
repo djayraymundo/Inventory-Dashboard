@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 export async function middleware(request: NextRequest) {
+  // Public landing page. Exact match, and it never touches Supabase.
+  if (request.nextUrl.pathname === "/welcome") return NextResponse.next();
+
   let response = NextResponse.next({ request });
 
   // Refreshes the Supabase session cookie on every request.
