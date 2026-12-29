@@ -2,8 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
 // For server components and server actions.
-export function createClient() {
-  const cookieStore = cookies();
+export async function createClient() {
+  const cookieStore = await cookies();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -20,7 +20,7 @@ export function createClient() {
             );
           } catch {
             // Called from a server component, where cookies are read-only.
-            // Middleware refreshes the session, so this is safe to ignore.
+            // proxy.ts refreshes the session, so this is safe to ignore.
           }
         },
       },

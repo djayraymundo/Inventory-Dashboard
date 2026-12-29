@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // Public landing page. Exact match, and it never touches Supabase.
   if (request.nextUrl.pathname === "/welcome") return NextResponse.next();
 

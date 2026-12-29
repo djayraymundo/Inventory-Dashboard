@@ -16,7 +16,7 @@ export function createAdminClient() {
 
 // Returns the signed-in user if they are an admin, otherwise null.
 export async function getAdminUser() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

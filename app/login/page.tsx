@@ -8,11 +8,12 @@ export const metadata = {
   title: "Sign in | StockPilot",
 };
 
-export default function LoginPage({
+export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: { from?: string };
+  searchParams: Promise<{ from?: string }>;
 }) {
+  const { from } = await searchParams;
   return (
     <main className={`login ${signFont.variable}`}>
       <div className="login-scene">
@@ -22,7 +23,7 @@ export default function LoginPage({
         <div className="login-form">
           <h1>StockPilot</h1>
           <p className="login-lead">Sign in to the inventory system</p>
-          <LoginForm from={searchParams.from ?? "/"} />
+          <LoginForm from={from ?? "/"} />
           <div className="login-foot">
             <Link href="/welcome">About StockPilot</Link>
             <p>v1.0.0</p>

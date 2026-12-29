@@ -1,8 +1,10 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Loader2, UserRound } from "lucide-react";
 import { modalField } from "@/components/Modal";
+import { keepValues } from "@/lib/keep-values";
 import { updateProfile } from "./actions";
 
 const fieldClass = modalField;
@@ -31,10 +33,10 @@ interface ProfileFormProps {
 }
 
 export default function ProfileForm({ email, role, fullName, phone, address }: ProfileFormProps) {
-  const [state, formAction] = useFormState(updateProfile, {});
+  const [state, formAction] = useActionState(updateProfile, {});
 
   return (
-    <form action={formAction} className="rounded-xl border border-line bg-surface shadow-xs">
+    <form action={formAction} onSubmit={keepValues(formAction)} className="rounded-xl border border-line bg-surface shadow-xs">
       <div className="flex items-center gap-3 border-b border-line px-5 py-4">
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
           <UserRound className="h-5 w-5" />

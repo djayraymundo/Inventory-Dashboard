@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { safePath } from "@/lib/safe-path";
 import { createClient } from "@/lib/supabase/server";
 
 export interface LoginState {
@@ -14,7 +15,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
 
   if (!email || !password) return { error: "Please enter your email and password." };
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     return {
@@ -25,12 +26,11 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     };
   }
 
-  // Only allow internal redirects.
-  redirect(from.startsWith("/") && !from.startsWith("//") ? from : "/");
+  redirect(safePath(from));
 }
 
 export async function logout() {
-  const supabase = createClient();
+  const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/login");
 }

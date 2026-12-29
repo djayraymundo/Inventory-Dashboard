@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { safePath } from "../lib/safe-path.ts";
 import { DECIMAL_UNITS, allowsDecimals, formatQuantity, quantityError, round3 } from "../lib/units.ts";
 
 test("decimals only for weight, volume and length", () => {
@@ -35,4 +36,13 @@ test("the database uses the same unit list", () => {
     const list = sql.match(/lower\(btrim\(p_unit\)\) = any \(array\[([\s\S]*?)\]\)/)[1];
     assert.deepEqual([...list.matchAll(/'([^']+)'/g)].map((m) => m[1]), DECIMAL_UNITS, file);
   }
+});
+
+test("login only returns to pages on this site", () => {
+  for (const path of ["/", "/inventory", "/inventory?view=all&q=a%20b#top", "/inventory?next=https://example.com"]) {
+    assert.equal(safePath(path), path);
+  }
+  const unsafe = ["", "inventory", "https://example.com", "javascript:alert(1)", "//example.com", "///example.com", "/\\example.com",
+    "/inventory\\x", "/\t/example.com", "/\n/example.com", "/\u0000x", "/\u007fx", "/.//example.com", "/x/..//example.com"];
+  for (const path of unsafe) assert.equal(safePath(path), "/", JSON.stringify(path));
 });
