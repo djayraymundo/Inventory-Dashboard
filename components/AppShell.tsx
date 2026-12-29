@@ -1,13 +1,14 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import { signFont } from "@/app/fonts/sign";
 import Sidebar from "./Sidebar";
 
 interface AppShellContextValue {
   openNav: () => void;
-  navTriggerRef: React.RefObject<HTMLButtonElement>;
+  navTriggerRef: React.RefObject<HTMLButtonElement | null>;
   navOpen: boolean;
 }
 
@@ -21,7 +22,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const closeNav = useCallback(() => {
-    setNavOpen(false);
+    // The button cannot take focus until the page behind the drawer stops being inert.
+    flushSync(() => setNavOpen(false));
     navTriggerRef.current?.focus();
   }, []);
 
@@ -43,12 +45,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           collapsed={collapsed}
           onToggleCollapse={() => setCollapsed((c) => !c)}
         />
-        {/* Page behind the open drawer is inert, like a modal dialog. React 18 needs inert as a string. */}
+        {/* Page behind the open drawer is inert, like a modal dialog. */}
         <div
           className={`flex min-h-screen min-w-0 flex-1 flex-col transition-[margin] duration-200 motion-reduce:transition-none ${
             collapsed ? "lg:ml-16" : "lg:ml-64"
           }`}
-          {...((navOpen ? { inert: "" } : {}) as object)}
+          inert={navOpen}
         >
           {children}
         </div>

@@ -22,6 +22,7 @@ function formatDate(value: string | null) {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "America/Los_Angeles",
   });
 }
 

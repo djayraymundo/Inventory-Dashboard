@@ -1,8 +1,10 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Loader2 } from "lucide-react";
 import Modal, { ModalBody, ModalFooter, modalButton, modalField } from "@/components/Modal";
+import { keepValues } from "@/lib/keep-values";
 import { changePassword } from "./actions";
 
 function SubmitButton() {
@@ -16,11 +18,11 @@ function SubmitButton() {
 }
 
 export default function ChangePasswordModal({ onClose }: { onClose: () => void }) {
-  const [state, formAction] = useFormState(changePassword, {});
+  const [state, formAction] = useActionState(changePassword, {});
 
   return (
     <Modal open onClose={onClose} title="Change Password" size="md">
-      <form action={formAction} className="flex min-h-0 flex-1 flex-col">
+      <form action={formAction} onSubmit={keepValues(formAction)} className="flex min-h-0 flex-1 flex-col">
         {state.success ? (
           <ModalBody>
             <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">

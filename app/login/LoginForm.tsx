@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useState } from "react";
+import { useFormStatus } from "react-dom";
 import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
+import { keepValues } from "@/lib/keep-values";
 import { login } from "./actions";
 
 function SubmitButton() {
@@ -23,11 +24,11 @@ const inputClass =
   "w-full rounded border border-[#a9bdf3] bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-subtle focus:border-brand-strong focus:outline-hidden focus:ring-2 focus:ring-brand-strong/30";
 
 export default function LoginForm({ from }: { from: string }) {
-  const [state, formAction] = useFormState(login, {});
+  const [state, formAction] = useActionState(login, {});
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} onSubmit={keepValues(formAction)} className="space-y-4">
       <input type="hidden" name="from" value={from} />
 
       <div className="space-y-1.5">

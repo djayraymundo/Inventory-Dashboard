@@ -1,8 +1,10 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Loader2 } from "lucide-react";
 import Modal, { ModalBody, ModalFooter, modalButton, modalField } from "@/components/Modal";
+import { keepValues } from "@/lib/keep-values";
 import { resetUserPassword } from "./actions";
 import type { UserRow } from "./UsersTable";
 
@@ -17,11 +19,11 @@ function SubmitButton() {
 }
 
 export default function ResetPasswordModal({ user, onClose }: { user: UserRow; onClose: () => void }) {
-  const [state, formAction] = useFormState(resetUserPassword, {});
+  const [state, formAction] = useActionState(resetUserPassword, {});
 
   return (
     <Modal open onClose={onClose} title="Reset Password" description={`${user.name} · ${user.email}`} size="md">
-      <form action={formAction} className="flex min-h-0 flex-1 flex-col">
+      <form action={formAction} onSubmit={keepValues(formAction)} className="flex min-h-0 flex-1 flex-col">
         <input type="hidden" name="userId" value={user.id} />
 
         <ModalBody className="space-y-4">

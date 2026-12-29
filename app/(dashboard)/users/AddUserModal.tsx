@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useEffect, useRef } from "react";
+import { useFormStatus } from "react-dom";
 import { Loader2 } from "lucide-react";
 import Modal, { ModalBody, ModalFooter, modalButton, modalField } from "@/components/Modal";
+import { keepValues } from "@/lib/keep-values";
 import { createUser } from "./actions";
 
 function SubmitButton() {
@@ -17,7 +18,7 @@ function SubmitButton() {
 }
 
 export default function AddUserModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [state, formAction] = useFormState(createUser, {});
+  const [state, formAction] = useActionState(createUser, {});
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -26,7 +27,7 @@ export default function AddUserModal({ open, onClose }: { open: boolean; onClose
 
   return (
     <Modal open={open} onClose={onClose} title="Add User" size="md">
-      <form ref={formRef} action={formAction} className="flex min-h-0 flex-1 flex-col">
+      <form ref={formRef} action={formAction} onSubmit={keepValues(formAction)} className="flex min-h-0 flex-1 flex-col">
         <ModalBody className="space-y-4">
           <Field label="Full Name">
             <input

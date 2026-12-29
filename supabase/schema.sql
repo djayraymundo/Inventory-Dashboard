@@ -35,6 +35,7 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
 -- Units measured by weight, volume or length. Keep in step with DECIMAL_UNITS in lib/units.ts.
 create or replace function public.allows_decimals(p_unit text)

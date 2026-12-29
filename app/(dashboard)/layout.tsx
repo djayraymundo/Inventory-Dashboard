@@ -18,9 +18,9 @@ function initialsOf(name: string) {
 }
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
-  // Middleware already guards these routes; this also gives us the user to display.
+  // proxy.ts already guards these routes; this also gives us the user to display.
   const {
     data: { user },
   } = await supabase.auth.getUser();

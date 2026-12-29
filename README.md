@@ -35,6 +35,19 @@ Data and login are stored in [Supabase](https://supabase.com). All pages require
    The first account becomes the administrator.
 5. Sign in and use **Users** in the sidebar to create staff accounts. Staff can use the inventory but not manage users.
 
+## Node version and tests
+
+Use Node 22.18 or newer; `.node-version` holds the version this was tested on, and Render reads it unless `NODE_VERSION` is set. Next.js 16 needs 20.9, the Supabase packages need 22, and the unit tests need 22.18.
+
+```bash
+npm test          # unit tests
+npm run test:e2e  # browser tests, using the Chrome installed on this computer
+npm run lint
+```
+
+The browser tests build the app and run it against a temporary in-memory database made from `supabase/schema.sql` and `supabase/seed.sql`.
+They never use the Supabase project in `.env.local`. They replace the production build in `.next`, so run `npm run build` again before `npm start`.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

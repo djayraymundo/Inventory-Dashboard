@@ -28,7 +28,7 @@ export async function updateProfile(
   }
   if (address.length > 300) return { error: "Address is too long." };
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -69,7 +69,7 @@ export async function changePassword(
     return { error: "New password must be different from your current password." };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
